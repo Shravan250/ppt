@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RDBMS &amp; SQL Server · L1 MCQ Bank · .NET Core with Azure</title>
+<style>
+:root{
+  --bg:#0d1117;--panel:#151b23;--panel2:#1c2330;--line:#2a3342;--text:#e6edf3;--muted:#8b98a9;
+  --accent:#2dd4bf;--accent2:#f59e0b;--ok:#22c55e;--okbg:rgba(34,197,94,.12);--bad:#ef4444;--badbg:rgba(239,68,68,.12);
+  --code:#0a0e14;--mono:"JetBrains Mono","Cascadia Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--accent)}
+.topnav{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;background:#0a0d12;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.topnav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid transparent}
+.topnav a:hover{color:var(--text);border-color:var(--line)}
+.topnav a.cur{color:#04201c;background:var(--accent);font-weight:600}
+.topnav a.home{color:var(--accent2)}
+header.hero{padding:28px 20px 18px;max-width:1080px;margin:0 auto}
+.kicker{color:var(--accent);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+h1{margin:6px 0 6px;font-size:28px;line-height:1.2}
+.blurb{color:var(--muted);margin:0 0 14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--muted)}
+.pill b{color:var(--text)}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toolbar .inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--muted);border:0;padding:6px 11px;font-size:13px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--panel2);color:var(--text)}
+.btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#04201c;border-color:var(--accent);font-weight:600}
+.spacer{flex:1}
+.score{font-size:13px;color:var(--muted)}
+.score b{color:var(--text)}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.jump{max-width:1080px;margin:14px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:5px}
+.jump a{width:32px;height:28px;display:grid;place-items:center;font-size:12px;text-decoration:none;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.jump a.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.jump a.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.jump a.hide{display:none}
+main{max-width:1080px;margin:0 auto;padding:16px 20px 60px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;scroll-margin-top:70px}
+.q.hide{display:none}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.qno{font-weight:700;color:var(--accent);margin-right:4px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.code{color:#93c5fd;border-color:#1e3a5f;background:#0f1d30}
+.tag.Easy{color:#86efac;border-color:#14532d}
+.tag.Medium{color:#fcd34d;border-color:#713f12}
+.tag.Hard{color:#fca5a5;border-color:#7f1d1d}
+.qhead .copyq{margin-left:auto}
+.mini{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;font-size:11.5px;padding:3px 8px;cursor:pointer}
+.mini:hover{color:var(--text);border-color:var(--accent)}
+.qtext{font-size:15.5px;font-weight:500;margin:2px 0 12px}
+code{font-family:var(--mono);font-size:.9em;background:var(--code);border:1px solid var(--line);padding:1px 5px;border-radius:5px;color:#e5c07b}
+.codebox{position:relative;margin:0 0 14px}
+.codebox pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13.2px/1.6 var(--mono);color:#d4d4d4;tab-size:4}
+.codebox .lang{position:absolute;top:8px;right:76px;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.codebox .mini{position:absolute;top:6px;right:8px;background:var(--panel2)}
+.k{color:#c678dd}.t{color:#4ec9b0}.s{color:#ce9178}.n{color:#b5cea8}.c{color:#6a9955;font-style:italic}.a{color:#dcdcaa}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit}
+.opt:hover{border-color:#3d4b60}
+.opt .L{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:#0f141b;border:1px solid var(--line);color:var(--muted)}
+.opt code{white-space:pre-wrap}
+.q.done .opt{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .L{background:var(--ok);color:#03210f;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .L{background:var(--bad);color:#2a0606;border-color:var(--bad)}
+.exp{display:none;margin-top:12px;border-left:3px solid var(--ok);background:rgba(34,197,94,.06);border-radius:0 10px 10px 0;padding:10px 14px}
+.q.done .exp,body.reveal .exp{display:block}
+.exp .ans{font-weight:700;color:var(--ok);margin-bottom:4px}
+.exp .ans.badv{color:var(--bad)}
+.tip{margin-top:8px;border-left:3px solid var(--accent2);background:rgba(245,158,11,.07);border-radius:0 8px 8px 0;padding:8px 12px;font-size:14px}
+.tip b{color:var(--accent2)}
+.empty{color:var(--muted);text-align:center;padding:40px 0;display:none}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent);color:#04201c;font-weight:600;padding:8px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:640px){h1{font-size:23px}.q{padding:14px}.toolbar .inner{gap:6px}}
+@media print{
+  .topnav,.toolbar,.jump,.mini,.toast{display:none!important}
+  body{background:#fff;color:#000}
+  .q{break-inside:avoid;border-color:#bbb;background:#fff}
+  .opt{background:#fff;color:#000;border-color:#ccc}
+  .codebox pre{background:#f6f8fa;color:#000;border-color:#ccc}
+  .exp{display:block!important;color:#000}
+  code{background:#f2f2f2;color:#000}
+}
+</style>
+</head>
+<body>
+<nav class="topnav"><a class="home" href="index.html">⌂ All topics</a><a href="01-programming-foundation.html">Programming Foundation</a><a href="02-dotnet8-csharp12.html">.NET 8 and C# 12</a><a href="03-unit-testing-tdd.html">Unit Testing and TDD</a><a href="04-git.html">Git</a><a href="05-rdbms-sql-server.html" class="cur">RDBMS &amp; SQL Server</a><a href="06-linq-ef-core.html">LINQ and Entity Framework Core</a><a href="07-aspnet-core-mvc.html">ASP.NET Core MVC</a><a href="08-azure-devops.html">Azure DevOps</a><a href="09-cloud-azure-fundamentals.html">Cloud Computing &amp; Azure Fundamentals</a><a href="10-cloud-networking-storage.html">Cloud Networking &amp; Storage</a><a href="11-azure-paas-services.html">Azure PaaS Services</a></nav>
+<header class="hero">
+  <div class="kicker">Capgemini L1 · .NET Core with Azure · iMocha-style MCQs</div>
+  <h1 id="title"></h1>
+  <p class="blurb" id="blurb"></p>
+  <div class="stats" id="stats"></div>
+  <p class="blurb" style="font-size:12.5px;margin:12px 0 0">Note: for readability, snippets show helper types and methods above the calling code. Assume each snippet sits in a valid program with the usual usings (System, System.Linq, System.Text, System.Text.Json, etc.), unless the question is about a compile error.</p>
+</header>
+<div class="toolbar">
+  <div class="inner">
+    <div class="seg" id="fType"><button data-v="all" class="on">All</button><button data-v="Code">Code snippet</button><button data-v="Concept">Concept</button></div>
+    <div class="seg" id="fLevel"><button data-v="all" class="on">Any level</button><button data-v="Easy">Easy</button><button data-v="Medium">Medium</button><button data-v="Hard">Hard</button></div>
+    <button class="btn" id="btnReveal" title="Trainer mode: show every answer and explanation">👁 Show all answers</button>
+    <button class="btn" id="btnReset">↺ Reset</button>
+    <button class="btn" id="btnCsv" title="Download questions as CSV for bulk upload">⬇ CSV</button>
+    <span class="spacer"></span>
+    <span class="score" id="score"></span>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</div>
+<div class="jump" id="jump"></div>
+<main id="list"></main>
+<div class="empty" id="empty">No questions match these filters.</div>
+<footer>
+  Practice mode: pick an option to lock your answer and see the explanation. Trainer mode (“Show all answers”) reveals everything and is print-friendly (Ctrl+P).
+  Answers apply to .NET 8 / C# 12 and the Azure portal as of late 2026. Azure SKUs and names change, so check the version notes marked ⚠.
+</footer>
+<div class="toast" id="toast">Copied</div>
+
+<script id="qdata" type="application/json">{"slug": "05-rdbms-sql-server", "title": "RDBMS & SQL Server", "days": 3, "blurb": "RDBMS concepts, normalization, Codd's rules, DDL/DML/DCL, T-SQL, joins, subqueries, indexes, views, stored procedures, NoSQL, Azure SQL", "questions": [{"n": 1, "sub": "Normalization", "level": "Medium", "q": "A table is in 2NF. Which additional condition must it meet to be in 3NF?", "code": null, "lang": "sql", "opts": ["All columns must contain atomic values", "Every table must have a surrogate key", "No transitive dependency of non-key columns on the primary key", "No partial dependency on part of a composite key"], "ans": 2, "exp": "1NF: atomic values, no repeating groups. 2NF: 1NF + no partial dependency. 3NF: 2NF + no transitive dependency (non-key → non-key).", "tip": null, "type": "Concept"}, {"n": 2, "sub": "Normalization", "level": "Medium", "q": "Table `Orders(OrderId, CustomerId, CustomerCity, Amount)` with key OrderId. Which normal form is violated?", "code": null, "lang": "sql", "opts": ["3NF, because CustomerCity depends on CustomerId, not directly on OrderId", "1NF", "None", "2NF"], "ans": 0, "exp": "OrderId → CustomerId → CustomerCity is a transitive dependency. Fix it by moving CustomerCity to a Customers table.", "tip": null, "type": "Concept"}, {"n": 3, "sub": "Codd's Rules", "level": "Easy", "q": "Codd's rules for relational databases are numbered from Rule 0 to Rule 12. How many rules is that in total?", "code": null, "lang": "sql", "opts": ["12", "13", "15", "10"], "ans": 1, "exp": "They are popularly called \"Codd's 12 rules\", but numbering starts at Rule 0 (the Foundation Rule), so there are 13.", "tip": "Some question banks accept \"12\" as the answer to \"how many Codd rules\". Read the wording: \"Rule 0 to Rule 12\" means 13.", "type": "Concept"}, {"n": 4, "sub": "SQL Statement Types", "level": "Easy", "q": "Which statement belongs to DCL (Data Control Language)?", "code": null, "lang": "sql", "opts": ["UPDATE", "TRUNCATE", "ALTER", "GRANT"], "ans": 3, "exp": "DDL: CREATE, ALTER, DROP, TRUNCATE. DML: SELECT, INSERT, UPDATE, DELETE, MERGE. DCL: GRANT, REVOKE, DENY. TCL: COMMIT, ROLLBACK.", "tip": null, "type": "Concept"}, {"n": 5, "sub": "SQL Statement Types", "level": "Medium", "q": "Which statement about DELETE vs TRUNCATE in SQL Server is TRUE?", "code": null, "lang": "sql", "opts": ["TRUNCATE fires DELETE triggers", "TRUNCATE resets the IDENTITY seed; DELETE without WHERE does not", "TRUNCATE supports a WHERE clause", "DELETE is DDL and TRUNCATE is DML"], "ans": 1, "exp": "TRUNCATE removes all rows by deallocating pages, resets IDENTITY, and fires no DELETE triggers. Both can be rolled back inside an explicit transaction in SQL Server.", "tip": null, "type": "Concept"}, {"n": 6, "sub": "Aggregate & GROUP BY", "level": "Hard", "q": "What is the result of this query?", "code": "-- Table: Emp\n-- Id | Name | Dept  | Salary\n-- 1  | A    | IT    | 5000\n-- 2  | B    | IT    | 7000\n-- 3  | C    | HR    | 4000\n-- 4  | D    | HR    | NULL\n-- 5  | E    | Sales | 6000\n-- Table: Dept (Name): IT, HR, Finance\n\nSELECT Dept, COUNT(Salary) AS Cnt\nFROM Emp\nGROUP BY Dept\nHAVING COUNT(*) > 1;", "lang": "sql", "opts": ["IT 2, HR 2, Sales 1", "IT 2, HR 2", "IT 2, HR 1", "IT 2, HR 1, Sales 1"], "ans": 2, "exp": "HAVING uses `COUNT(*)`, which counts rows, so IT (2) and HR (2) qualify and Sales (1) does not. The SELECT shows `COUNT(Salary)`, which ignores NULLs, so HR shows 1.", "tip": null, "type": "Code"}, {"n": 7, "sub": "Aggregate & GROUP BY", "level": "Medium", "q": "What is the result?", "code": "-- Table: Emp\n-- Id | Name | Dept  | Salary\n-- 1  | A    | IT    | 5000\n-- 2  | B    | IT    | 7000\n-- 3  | C    | HR    | 4000\n-- 4  | D    | HR    | NULL\n-- 5  | E    | Sales | 6000\n-- Table: Dept (Name): IT, HR, Finance\n\nSELECT AVG(Salary) FROM Emp WHERE Dept = 'HR';", "lang": "sql", "opts": ["4000", "2000", "NULL", "Error: cannot average NULL"], "ans": 0, "exp": "Aggregate functions (except COUNT(*)) ignore NULLs. The HR salaries are 4000 and NULL, so AVG = 4000 / 1 = 4000.", "tip": null, "type": "Code"}, {"n": 8, "sub": "NULL Handling", "level": "Hard", "q": "How many rows does this query return?", "code": "-- Table: Emp\n-- Id | Name | Dept  | Salary\n-- 1  | A    | IT    | 5000\n-- 2  | B    | IT    | 7000\n-- 3  | C    | HR    | 4000\n-- 4  | D    | HR    | NULL\n-- 5  | E    | Sales | 6000\n-- Table: Dept (Name): IT, HR, Finance\n\nSELECT * FROM Emp WHERE Salary <> 5000;", "lang": "sql", "opts": ["4", "2", "5", "3"], "ans": 3, "exp": "Any comparison with NULL gives UNKNOWN, which WHERE treats as false. D (NULL) is excluded and A (5000) fails the condition. Rows returned: B, C, E = 3.", "tip": null, "type": "Code"}, {"n": 9, "sub": "Joins", "level": "Hard", "q": "What value is shown for Finance?", "code": "-- Table: Emp\n-- Id | Name | Dept  | Salary\n-- 1  | A    | IT    | 5000\n-- 2  | B    | IT    | 7000\n-- 3  | C    | HR    | 4000\n-- 4  | D    | HR    | NULL\n-- 5  | E    | Sales | 6000\n-- Table: Dept (Name): IT, HR, Finance\n\nSELECT d.Name, COUNT(e.Id) AS EmpCount\nFROM Dept d\nLEFT JOIN Emp e ON d.Name = e.Dept\nGROUP BY d.Name;", "lang": "sql", "opts": ["Finance is not listed", "1", "NULL", "0"], "ans": 3, "exp": "LEFT JOIN keeps every Dept row. Finance has no employees, so all e columns are NULL, and `COUNT(e.Id)` ignores NULLs → 0. `COUNT(*)` would wrongly give 1.", "tip": null, "type": "Code"}, {"n": 10, "sub": "Joins", "level": "Medium", "q": "How many rows does this query return?", "code": "-- Table: Emp\n-- Id | Name | Dept  | Salary\n-- 1  | A    | IT    | 5000\n-- 2  | B    | IT    | 7000\n-- 3  | C    | HR    | 4000\n-- 4  | D    | HR    | NULL\n-- 5  | E    | Sales | 6000\n-- Table: Dept (Name): IT, HR, Finance\n\nSELECT e.Name, d.Name\nFROM Emp e\nINNER JOIN Dept d ON e.Dept = d.Name;", "lang": "sql", "opts": ["4", "3", "6", "5"], "ans": 0, "exp": "INNER JOIN returns only matching rows: IT (A, B) and HR (C, D) = 4. Sales has no Dept row and Finance has no employee.", "tip": null, "type": "Code"}, {"n": 11, "sub": "Set Operators", "level": "Hard", "q": "How many rows does this return?", "code": "SELECT 1\nUNION\nSELECT 1\nUNION ALL\nSELECT 1;", "lang": "sql", "opts": ["Syntax error", "2", "3", "1"], "ans": 1, "exp": "Set operators run left to right. `SELECT 1 UNION SELECT 1` removes duplicates → 1 row. `UNION ALL SELECT 1` keeps duplicates → 2 rows.", "tip": null, "type": "Code"}, {"n": 12, "sub": "Subqueries", "level": "Medium", "q": "What does this query return?", "code": "-- Table: Emp\n-- Id | Name | Dept  | Salary\n-- 1  | A    | IT    | 5000\n-- 2  | B    | IT    | 7000\n-- 3  | C    | HR    | 4000\n-- 4  | D    | HR    | NULL\n-- 5  | E    | Sales | 6000\n-- Table: Dept (Name): IT, HR, Finance\n\nSELECT MAX(Salary)\nFROM Emp\nWHERE Salary < (SELECT MAX(Salary) FROM Emp);", "lang": "sql", "opts": ["NULL", "7000", "6000", "5000"], "ans": 2, "exp": "The inner query returns the highest salary (7000). The outer query finds the highest salary below it → 6000, which is the second-highest.", "tip": null, "type": "Code"}, {"n": 13, "sub": "TOP & ORDER BY", "level": "Medium", "q": "What does this query return?", "code": "-- Table: Emp\n-- Id | Name | Dept  | Salary\n-- 1  | A    | IT    | 5000\n-- 2  | B    | IT    | 7000\n-- 3  | C    | HR    | 4000\n-- 4  | D    | HR    | NULL\n-- 5  | E    | Sales | 6000\n-- Table: Dept (Name): IT, HR, Finance\n\nSELECT TOP 2 Name FROM Emp ORDER BY Salary DESC;", "lang": "sql", "opts": ["D, B", "A, B", "B, E", "B, D"], "ans": 2, "exp": "In SQL Server, NULLs sort FIRST in ascending order and LAST in descending order. DESC gives 7000 (B), 6000 (E), …, NULL (D).", "tip": null, "type": "Code"}, {"n": 14, "sub": "Window Functions", "level": "Hard", "q": "Salaries are 900, 900, 800. What are RANK() and DENSE_RANK() for the 800 row (ORDER BY Salary DESC)?", "code": "SELECT Salary,\n       RANK()       OVER (ORDER BY Salary DESC) AS Rnk,\n       DENSE_RANK() OVER (ORDER BY Salary DESC) AS DRnk\nFROM Emp2;", "lang": "sql", "opts": ["RANK = 2, DENSE_RANK = 2", "RANK = 3, DENSE_RANK = 2", "RANK = 3, DENSE_RANK = 3", "RANK = 2, DENSE_RANK = 3"], "ans": 1, "exp": "RANK leaves gaps after ties (1, 1, 3). DENSE_RANK doesn't leave gaps (1, 1, 2). ROW_NUMBER is always unique (1, 2, 3).", "tip": null, "type": "Code"}, {"n": 15, "sub": "Logical Query Processing", "level": "Medium", "q": "Why does this query fail?", "code": "SELECT Name, Salary * 12 AS AnnualSalary\nFROM Emp\nWHERE AnnualSalary > 60000;", "lang": "sql", "opts": ["Aliases cannot contain capital letters", "AS is not valid in T-SQL", "Multiplication is not allowed in SELECT", "WHERE is processed before SELECT, so the alias AnnualSalary does not exist yet"], "ans": 3, "exp": "Logical order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. That's why ORDER BY can use the alias but WHERE cannot. Repeat the expression or use a CTE/derived table.", "tip": null, "type": "Code"}, {"n": 16, "sub": "System Functions", "level": "Easy", "q": "What does this return?", "code": "SELECT COALESCE(NULL, NULL, 'X', 'Y');", "lang": "sql", "opts": ["X", "NULL", "XY", "Y"], "ans": 0, "exp": "COALESCE returns the first non-NULL argument. `ISNULL` accepts only two arguments.", "tip": null, "type": "Code"}, {"n": 17, "sub": "Indexes", "level": "Easy", "q": "How many CLUSTERED indexes can a SQL Server table have?", "code": null, "lang": "sql", "opts": ["249", "999", "1", "Unlimited"], "ans": 2, "exp": "The clustered index decides the physical order of rows, so there can be only one. A PRIMARY KEY creates a clustered index by default if none exists. A table can have up to 999 non-clustered indexes.", "tip": null, "type": "Concept"}, {"n": 18, "sub": "Data Integrity", "level": "Medium", "q": "Which statement about PRIMARY KEY vs UNIQUE constraint in SQL Server is TRUE?", "code": null, "lang": "sql", "opts": ["UNIQUE allows one NULL value; PRIMARY KEY allows none", "UNIQUE does not create an index", "PRIMARY KEY allows NULLs", "A table can have multiple PRIMARY KEYs"], "ans": 0, "exp": "A table has one primary key (possibly composite) but can have many UNIQUE constraints. SQL Server treats NULL as a value for uniqueness, so only one NULL is allowed in a UNIQUE column.", "tip": null, "type": "Concept"}, {"n": 19, "sub": "Data Integrity", "level": "Medium", "q": "What happens to rows in `Emp` when Dept 'IT' is deleted?", "code": "ALTER TABLE Emp ADD CONSTRAINT FK_Emp_Dept\nFOREIGN KEY (Dept) REFERENCES Dept(Name)\nON DELETE CASCADE;\n\nDELETE FROM Dept WHERE Name = 'IT';", "lang": "sql", "opts": ["Nothing happens to Emp", "Employees' Dept is set to NULL", "The delete fails with an FK violation", "Employees of IT are deleted automatically"], "ans": 3, "exp": "`ON DELETE CASCADE` deletes child rows. Without it (default NO ACTION) the delete fails. `ON DELETE SET NULL` would set the FK column to NULL.", "tip": null, "type": "Code"}, {"n": 20, "sub": "Views", "level": "Medium", "q": "Which statement about a standard (non-indexed) view is TRUE?", "code": null, "lang": "sql", "opts": ["It cannot be used in a JOIN", "It stores only the SELECT definition; data is fetched from base tables at query time", "It stores a separate copy of the data", "It can never be used to UPDATE data"], "ans": 1, "exp": "A view is a saved query. It can be updatable if it references one base table. `WITH CHECK OPTION` blocks changes that would make rows disappear from the view. Indexed views do store data.", "tip": null, "type": "Concept"}, {"n": 21, "sub": "Stored Procedures", "level": "Hard", "q": "What is printed?", "code": "BEGIN TRY\n    SELECT 1/0;\n    PRINT 'After';\nEND TRY\nBEGIN CATCH\n    PRINT ERROR_NUMBER();\nEND CATCH", "lang": "sql", "opts": ["0", "After", "8134", "Nothing; the batch is aborted"], "ans": 2, "exp": "1/0 raises error 8134 (Divide by zero error encountered). Control jumps to CATCH, so 'After' never prints. ERROR_NUMBER() returns 8134.", "tip": null, "type": "Code"}, {"n": 22, "sub": "Stored Procedures", "level": "Medium", "q": "How do you call this procedure and read the output value?", "code": "CREATE PROCEDURE GetCount @Dept VARCHAR(20), @Cnt INT OUTPUT\nAS\nBEGIN\n    SELECT @Cnt = COUNT(*) FROM Emp WHERE Dept = @Dept;\nEND", "lang": "sql", "opts": ["`SELECT GetCount('IT');`", "`CALL GetCount('IT', @c);`", "`EXEC GetCount 'IT'; SELECT @Cnt;`", "`DECLARE @c INT; EXEC GetCount 'IT', @c OUTPUT; SELECT @c;`"], "ans": 3, "exp": "The OUTPUT keyword is needed BOTH in the procedure definition and in the EXEC call, or the value isn't returned.", "tip": null, "type": "Code"}, {"n": 23, "sub": "Transactions", "level": "Easy", "q": "What does ACID stand for?", "code": null, "lang": "sql", "opts": ["Availability, Consistency, Isolation, Durability", "Atomicity, Consistency, Isolation, Durability", "Atomicity, Concurrency, Isolation, Dependency", "Accuracy, Consistency, Integrity, Durability"], "ans": 1, "exp": "Atomicity: all or nothing. Consistency: valid state to valid state. Isolation: concurrent transactions don't interfere. Durability: committed data survives failures.", "tip": null, "type": "Concept"}, {"n": 24, "sub": "NoSQL", "level": "Easy", "q": "Which is NOT one of the main types of NoSQL databases?", "code": null, "lang": "sql", "opts": ["Relational table store", "Graph", "Document", "Key-value"], "ans": 0, "exp": "The four main types are Document (MongoDB, Cosmos DB), Key-value (Redis), Column-family (Cassandra), and Graph (Neo4j, Gremlin).", "tip": null, "type": "Concept"}, {"n": 25, "sub": "NoSQL", "level": "Medium", "q": "When is a NoSQL database usually a better choice than an RDBMS?", "code": null, "lang": "sql", "opts": ["Strongly normalized financial ledgers", "Large volumes of semi-structured data with a flexible schema and horizontal scaling", "Small datasets with fixed, well-known schemas", "Complex multi-table transactions with strict ACID across tables"], "ans": 1, "exp": "NoSQL scales out (horizontal) and allows schema-less documents. RDBMS is better for complex joins and strict consistency.", "tip": null, "type": "Concept"}, {"n": 26, "sub": "Azure SQL Database", "level": "Easy", "q": "Azure SQL Database is which kind of cloud service?", "code": null, "lang": "sql", "opts": ["On-premises only", "IaaS", "PaaS (Platform as a Service)", "SaaS"], "ans": 2, "exp": "Microsoft manages patching, backups and high availability. You choose a purchasing model: DTU or vCore (including serverless). SQL Server on an Azure VM is IaaS.", "tip": null, "type": "Concept"}]}</script>
+<script>
+(function(){
+const D = JSON.parse(document.getElementById('qdata').textContent);
+const L = ['A','B','C','D'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const md = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const plain = s => String(s).replace(/`([^`]+)`/g,'$1');
+
+/* ---------- tiny syntax highlighter ---------- */
+const KW = {
+  csharp:'abstract as async await base bool break byte case catch char checked class const continue decimal default delegate do double dynamic else enum event explicit extern false finally fixed float for foreach get goto if implicit in init int interface internal is lock long namespace new null object operator out override params private protected public readonly record ref required return sbyte sealed set short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void volatile when where while with yield from select let join on equals orderby group by into global file',
+  sql:'select from where group by having order asc desc insert into values update set delete create alter drop table view index procedure proc as begin end try catch print declare exec execute output join inner left right full outer on union all except intersect top distinct null is not and or in exists between like count sum avg min max over partition rank dense_rank row_number constraint foreign key references primary unique cascade add int varchar coalesce isnull case when then else with grant revoke truncate',
+  yaml:'trigger pool steps task inputs script stages stage jobs job variables branches include exclude vmImage displayName environment strategy deploy pr schedules name',
+  bash:'git az docker dotnet echo cd clone add commit push pull fetch merge rebase checkout switch branch stash reset revert log status tag login build run',
+  json:'true false null', text:''
+};
+const TYPES = /^(Console|Task|List|Dictionary|Stack|Queue|IEnumerable|Action|Func|Exception|StringBuilder|Regex|Math|Convert|JsonSerializer|Assert|CollectionAssert|IActionResult|Controller|HttpResponseData|HttpRequestData|BlobServiceClient|BlobClient|ServiceBusClient|ServiceBusSender|ServiceBusReceiver|ServiceBusReceivedMessage|ServiceBusMessage|TimerInfo|TaskOrchestrationContext|DateTime|Type|Guid|IDisposable|IComparable|StreamWriter|AuthorizationLevel|HttpStatusCode|EventArgs|ActionFilterAttribute|ActionExecutingContext|ActionExecutedContext|TestContext|WebApplication|Product|Student|Person|Account|Week|Shape|Base|Derived|Calc|User|OrderService|EmailSpy|IEmailService|IPaymentGateway|IGuidService|GuidService|HomeController|OrdersController|LogFilter)$/;
+function hl(code, lang){
+  const kw = new Set((KW[lang]||'').split(' ').filter(Boolean));
+  const ci = lang==='sql';
+  let re;
+  if(lang==='sql') re=/(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^']|'')*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w]*)/g;
+  else if(lang==='yaml'||lang==='bash'||lang==='text') re=/(#[^\n]*)|("[^"\n]*"|'[^'\n]*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w-]*)/g;
+  else re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(\$?@?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)')|(\b\d+(?:\.\d+)?[mMfFdDlL]?\b)|(@?[A-Za-z_][\w]*)/g;
+  let out='', last=0, m;
+  while((m=re.exec(code))){
+    out+=esc(code.slice(last,m.index));
+    const tok=m[0];
+    if(m[1]) out+='<span class="c">'+esc(tok)+'</span>';
+    else if(m[2]) out+='<span class="s">'+esc(tok)+'</span>';
+    else if(m[3]) out+='<span class="n">'+esc(tok)+'</span>';
+    else{
+      const w = ci?tok.toLowerCase():tok;
+      if(kw.has(w)) out+='<span class="k">'+esc(tok)+'</span>';
+      else if(lang==='csharp' && TYPES.test(tok)) out+='<span class="t">'+esc(tok)+'</span>';
+      else if(lang==='csharp' && /^[A-Z]/.test(tok) && code[re.lastIndex]==='(') out+='<span class="a">'+esc(tok)+'</span>';
+      else out+=esc(tok);
+    }
+    last=re.lastIndex;
+  }
+  return out+esc(code.slice(last));
+}
+
+/* ---------- header ---------- */
+document.getElementById('title').textContent = D.title;
+document.getElementById('blurb').textContent = D.blurb;
+const Q = D.questions;
+const cnt = k => Q.filter(q=>q.level===k).length;
+const nCode = Q.filter(q=>q.code).length;
+document.getElementById('stats').innerHTML =
+  `<span class="pill"><b>${Q.length}</b> questions</span><span class="pill"><b>${nCode}</b> code snippet</span>`+
+  `<span class="pill"><b>${Q.length-nCode}</b> concept</span><span class="pill">Easy <b>${cnt('Easy')}</b> · Medium <b>${cnt('Medium')}</b> · Hard <b>${cnt('Hard')}</b></span>`+
+  `<span class="pill">Syllabus: <b>${D.days}</b> day${D.days==1?'':'s'}</span>`;
+
+/* ---------- render ---------- */
+const list = document.getElementById('list'), jump = document.getElementById('jump');
+Q.forEach((q,i)=>{
+  const el = document.createElement('section');
+  el.className='q'; el.id='q'+q.n; el.dataset.i=i;
+  el.innerHTML =
+    `<div class="qhead"><span class="qno">Q${q.n}</span>`+
+    `<span class="tag ${q.code?'code':''}">${q.code?'Code snippet':'Concept'}</span>`+
+    `<span class="tag ${q.level}">${q.level}</span><span class="tag">${esc(q.sub)}</span>`+
+    `<button class="mini copyq" data-act="copyq">⧉ Copy question</button></div>`+
+    `<div class="qtext">${md(q.q)}</div>`+
+    (q.code?`<div class="codebox"><span class="lang">${esc(q.lang)}</span><button class="mini" data-act="copycode">⧉ Copy</button><pre><code style="all:unset">${hl(q.code,q.lang)}</code></pre></div>`:'')+
+    `<div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="L">${L[k]}</span><span>${md(o)}</span></button>`).join('')}</div>`+
+    `<div class="exp"><div class="ans">✅ Correct answer: ${L[q.ans]}</div><div>${md(q.exp)}</div>`+
+    (q.tip?`<div class="tip"><b>⚠ Version note / gotcha:</b> ${md(q.tip)}</div>`:'')+`</div>`;
+  list.appendChild(el);
+  const a=document.createElement('a'); a.href='#q'+q.n; a.textContent=q.n; a.id='j'+q.n; jump.appendChild(a);
+});
+
+/* ---------- state ---------- */
+const KEY='l1mcq:'+D.slug;
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+
+function paint(i){
+  const q=Q[i], el=list.children[i], pick=state[i], reveal=document.body.classList.contains('reveal');
+  const done = pick!==undefined;
+  el.classList.toggle('done',done);
+  el.querySelectorAll('.opt').forEach(b=>{
+    const k=+b.dataset.k;
+    b.classList.toggle('right',(done||reveal)&&k===q.ans);
+    b.classList.toggle('wrong',done&&k===pick&&k!==q.ans);
+  });
+  const ans=el.querySelector('.exp .ans');
+  if(done&&pick!==q.ans){ans.className='ans badv';ans.textContent=`❌ You chose ${L[pick]}. Correct answer: ${L[q.ans]}`;}
+  else{ans.className='ans';ans.textContent=`✅ Correct answer: ${L[q.ans]}`;}
+  const j=document.getElementById('j'+q.n);
+  j.classList.toggle('ok',done&&pick===q.ans); j.classList.toggle('bad',done&&pick!==q.ans);
+}
+function score(){
+  const keys=Object.keys(state), ok=keys.filter(i=>state[i]===Q[i].ans).length;
+  document.getElementById('score').innerHTML=`Answered <b>${keys.length}</b>/${Q.length} · Correct <b>${ok}</b>`+(keys.length?` · <b>${Math.round(ok*100/keys.length)}%</b>`:'');
+  document.getElementById('barFill').style.width=(keys.length*100/Q.length)+'%';
+}
+Q.forEach((_,i)=>paint(i)); score();
+
+list.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const el=b.closest('.q'), i=+el.dataset.i, q=Q[i];
+  if(b.classList.contains('opt')){
+    if(state[i]!==undefined||document.body.classList.contains('reveal')) return;
+    state[i]=+b.dataset.k; save(); paint(i); score();
+  } else if(b.dataset.act==='copycode'){ copy(q.code); }
+  else if(b.dataset.act==='copyq'){ copy(asText(q)); }
+});
+
+function asText(q){
+  return `Q${q.n}. ${plain(q.q)}\n`+(q.code?`\n${q.code}\n\n`:'')+
+    q.opts.map((o,k)=>`${L[k]}) ${plain(o)}`).join('\n')+
+    `\n\nAnswer: ${L[q.ans]}\nExplanation: ${plain(q.exp)}`+(q.tip?`\nNote: ${plain(q.tip)}`:'');
+}
+function copy(t){
+  const done=()=>{const s=$('#toast');s.classList.add('show');setTimeout(()=>s.classList.remove('show'),1100)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}
+  else fallback(t,done);
+}
+function fallback(t,done){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done();}
+
+/* ---------- filters ---------- */
+let fType='all', fLevel='all';
+function seg(id,cb){document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  [...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);filter();});}
+seg('fType',v=>fType=v); seg('fLevel',v=>fLevel=v);
+function filter(){
+  let shown=0;
+  Q.forEach((q,i)=>{const ok=(fType==='all'||q.type===fType)&&(fLevel==='all'||q.level===fLevel);
+    list.children[i].classList.toggle('hide',!ok); document.getElementById('j'+q.n).classList.toggle('hide',!ok); if(ok)shown++;});
+  document.getElementById('empty').style.display=shown?'none':'block';
+}
+
+$('#btnReveal').addEventListener('click',e=>{
+  const on=document.body.classList.toggle('reveal');
+  e.currentTarget.textContent=on?'🙈 Hide answers':'👁 Show all answers';
+  e.currentTarget.classList.toggle('primary',on);
+  Q.forEach((_,i)=>paint(i));
+});
+$('#btnReset').addEventListener('click',()=>{state={};save();Q.forEach((_,i)=>paint(i));score();window.scrollTo({top:0});});
+
+/* ---------- CSV export ---------- */
+$('#btnCsv').addEventListener('click',()=>{
+  const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const head=['S.No','Topic','Sub Topic','Question Type','Difficulty','Question','Code Snippet','Option A','Option B','Option C','Option D','Correct Option','Correct Answer','Explanation'];
+  const rows=Q.map(q=>[q.n,D.title,q.sub,q.code?'Code snippet':'Concept',q.level,plain(q.q),q.code||'',
+    ...q.opts.map(plain),L[q.ans],plain(q.opts[q.ans]),plain(q.exp)+(q.tip?' | Note: '+plain(q.tip):'')]);
+  const csv='﻿'+[head,...rows].map(r=>r.map(cell).join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=D.slug+'-mcq.csv'; document.body.appendChild(a); a.click(); a.remove();
+});
+})();
+</script>
+</body>
+</html>

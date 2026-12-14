@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Computing &amp; Azure Fundamentals · L1 MCQ Bank · .NET Core with Azure</title>
+<style>
+:root{
+  --bg:#0d1117;--panel:#151b23;--panel2:#1c2330;--line:#2a3342;--text:#e6edf3;--muted:#8b98a9;
+  --accent:#2dd4bf;--accent2:#f59e0b;--ok:#22c55e;--okbg:rgba(34,197,94,.12);--bad:#ef4444;--badbg:rgba(239,68,68,.12);
+  --code:#0a0e14;--mono:"JetBrains Mono","Cascadia Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--accent)}
+.topnav{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;background:#0a0d12;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.topnav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid transparent}
+.topnav a:hover{color:var(--text);border-color:var(--line)}
+.topnav a.cur{color:#04201c;background:var(--accent);font-weight:600}
+.topnav a.home{color:var(--accent2)}
+header.hero{padding:28px 20px 18px;max-width:1080px;margin:0 auto}
+.kicker{color:var(--accent);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+h1{margin:6px 0 6px;font-size:28px;line-height:1.2}
+.blurb{color:var(--muted);margin:0 0 14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--muted)}
+.pill b{color:var(--text)}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toolbar .inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--muted);border:0;padding:6px 11px;font-size:13px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--panel2);color:var(--text)}
+.btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#04201c;border-color:var(--accent);font-weight:600}
+.spacer{flex:1}
+.score{font-size:13px;color:var(--muted)}
+.score b{color:var(--text)}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.jump{max-width:1080px;margin:14px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:5px}
+.jump a{width:32px;height:28px;display:grid;place-items:center;font-size:12px;text-decoration:none;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.jump a.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.jump a.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.jump a.hide{display:none}
+main{max-width:1080px;margin:0 auto;padding:16px 20px 60px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;scroll-margin-top:70px}
+.q.hide{display:none}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.qno{font-weight:700;color:var(--accent);margin-right:4px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.code{color:#93c5fd;border-color:#1e3a5f;background:#0f1d30}
+.tag.Easy{color:#86efac;border-color:#14532d}
+.tag.Medium{color:#fcd34d;border-color:#713f12}
+.tag.Hard{color:#fca5a5;border-color:#7f1d1d}
+.qhead .copyq{margin-left:auto}
+.mini{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;font-size:11.5px;padding:3px 8px;cursor:pointer}
+.mini:hover{color:var(--text);border-color:var(--accent)}
+.qtext{font-size:15.5px;font-weight:500;margin:2px 0 12px}
+code{font-family:var(--mono);font-size:.9em;background:var(--code);border:1px solid var(--line);padding:1px 5px;border-radius:5px;color:#e5c07b}
+.codebox{position:relative;margin:0 0 14px}
+.codebox pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13.2px/1.6 var(--mono);color:#d4d4d4;tab-size:4}
+.codebox .lang{position:absolute;top:8px;right:76px;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.codebox .mini{position:absolute;top:6px;right:8px;background:var(--panel2)}
+.k{color:#c678dd}.t{color:#4ec9b0}.s{color:#ce9178}.n{color:#b5cea8}.c{color:#6a9955;font-style:italic}.a{color:#dcdcaa}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit}
+.opt:hover{border-color:#3d4b60}
+.opt .L{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:#0f141b;border:1px solid var(--line);color:var(--muted)}
+.opt code{white-space:pre-wrap}
+.q.done .opt{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .L{background:var(--ok);color:#03210f;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .L{background:var(--bad);color:#2a0606;border-color:var(--bad)}
+.exp{display:none;margin-top:12px;border-left:3px solid var(--ok);background:rgba(34,197,94,.06);border-radius:0 10px 10px 0;padding:10px 14px}
+.q.done .exp,body.reveal .exp{display:block}
+.exp .ans{font-weight:700;color:var(--ok);margin-bottom:4px}
+.exp .ans.badv{color:var(--bad)}
+.tip{margin-top:8px;border-left:3px solid var(--accent2);background:rgba(245,158,11,.07);border-radius:0 8px 8px 0;padding:8px 12px;font-size:14px}
+.tip b{color:var(--accent2)}
+.empty{color:var(--muted);text-align:center;padding:40px 0;display:none}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent);color:#04201c;font-weight:600;padding:8px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:640px){h1{font-size:23px}.q{padding:14px}.toolbar .inner{gap:6px}}
+@media print{
+  .topnav,.toolbar,.jump,.mini,.toast{display:none!important}
+  body{background:#fff;color:#000}
+  .q{break-inside:avoid;border-color:#bbb;background:#fff}
+  .opt{background:#fff;color:#000;border-color:#ccc}
+  .codebox pre{background:#f6f8fa;color:#000;border-color:#ccc}
+  .exp{display:block!important;color:#000}
+  code{background:#f2f2f2;color:#000}
+}
+</style>
+</head>
+<body>
+<nav class="topnav"><a class="home" href="index.html">⌂ All topics</a><a href="01-programming-foundation.html">Programming Foundation</a><a href="02-dotnet8-csharp12.html">.NET 8 and C# 12</a><a href="03-unit-testing-tdd.html">Unit Testing and TDD</a><a href="04-git.html">Git</a><a href="05-rdbms-sql-server.html">RDBMS &amp; SQL Server</a><a href="06-linq-ef-core.html">LINQ and Entity Framework Core</a><a href="07-aspnet-core-mvc.html">ASP.NET Core MVC</a><a href="08-azure-devops.html">Azure DevOps</a><a href="09-cloud-azure-fundamentals.html" class="cur">Cloud Computing &amp; Azure Fundamentals</a><a href="10-cloud-networking-storage.html">Cloud Networking &amp; Storage</a><a href="11-azure-paas-services.html">Azure PaaS Services</a></nav>
+<header class="hero">
+  <div class="kicker">Capgemini L1 · .NET Core with Azure · iMocha-style MCQs</div>
+  <h1 id="title"></h1>
+  <p class="blurb" id="blurb"></p>
+  <div class="stats" id="stats"></div>
+  <p class="blurb" style="font-size:12.5px;margin:12px 0 0">Note: for readability, snippets show helper types and methods above the calling code. Assume each snippet sits in a valid program with the usual usings (System, System.Linq, System.Text, System.Text.Json, etc.), unless the question is about a compile error.</p>
+</header>
+<div class="toolbar">
+  <div class="inner">
+    <div class="seg" id="fType"><button data-v="all" class="on">All</button><button data-v="Code">Code snippet</button><button data-v="Concept">Concept</button></div>
+    <div class="seg" id="fLevel"><button data-v="all" class="on">Any level</button><button data-v="Easy">Easy</button><button data-v="Medium">Medium</button><button data-v="Hard">Hard</button></div>
+    <button class="btn" id="btnReveal" title="Trainer mode: show every answer and explanation">👁 Show all answers</button>
+    <button class="btn" id="btnReset">↺ Reset</button>
+    <button class="btn" id="btnCsv" title="Download questions as CSV for bulk upload">⬇ CSV</button>
+    <span class="spacer"></span>
+    <span class="score" id="score"></span>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</div>
+<div class="jump" id="jump"></div>
+<main id="list"></main>
+<div class="empty" id="empty">No questions match these filters.</div>
+<footer>
+  Practice mode: pick an option to lock your answer and see the explanation. Trainer mode (“Show all answers”) reveals everything and is print-friendly (Ctrl+P).
+  Answers apply to .NET 8 / C# 12 and the Azure portal as of late 2026. Azure SKUs and names change, so check the version notes marked ⚠.
+</footer>
+<div class="toast" id="toast">Copied</div>
+
+<script id="qdata" type="application/json">{"slug": "09-cloud-azure-fundamentals", "title": "Cloud Computing & Azure Fundamentals", "days": 2, "blurb": "Cloud benefits, CapEx/OpEx, cloud & service models, core services, AZs, availability sets, resource groups, ARM, Entra ID", "questions": [{"n": 1, "sub": "Cloud Concepts", "level": "Easy", "q": "Moving from buying servers to paying a monthly cloud bill shifts spending from:", "code": null, "lang": "bash", "opts": ["CapEx to OpEx", "OpEx to OpEx", "OpEx to CapEx", "It doesn't change"], "ans": 0, "exp": "CapEx: up-front spending on physical assets. OpEx: pay-as-you-go spending on services, billed as you use them.", "tip": null, "type": "Concept"}, {"n": 2, "sub": "Service Models", "level": "Easy", "q": "Match the service: Azure Virtual Machines, Azure App Service, Microsoft 365.", "code": null, "lang": "bash", "opts": ["IaaS, SaaS, PaaS", "PaaS, IaaS, SaaS", "IaaS, PaaS, SaaS", "SaaS, PaaS, IaaS"], "ans": 2, "exp": "IaaS: you manage the OS and above. PaaS: you manage only the app and data. SaaS: you just use the software.", "tip": null, "type": "Concept"}, {"n": 3, "sub": "Shared Responsibility", "level": "Medium", "q": "In EVERY cloud service model (IaaS, PaaS, SaaS), which is ALWAYS the customer's responsibility?", "code": null, "lang": "bash", "opts": ["Physical datacenter security", "Network hardware", "Host operating system patching", "Information/data, devices and accounts/identities"], "ans": 3, "exp": "Microsoft always owns physical security. The customer always owns their data, endpoints, accounts and access management.", "tip": null, "type": "Concept"}, {"n": 4, "sub": "Deployment Models", "level": "Easy", "q": "A company keeps sensitive data on-premises but uses Azure for extra capacity during peak season. What model is this?", "code": null, "lang": "bash", "opts": ["Private cloud", "Hybrid cloud", "Public cloud", "Community cloud"], "ans": 1, "exp": "Hybrid combines on-premises/private with public cloud. Adding capacity during peaks this way is also called cloud bursting.", "tip": null, "type": "Concept"}, {"n": 5, "sub": "Cloud Concepts", "level": "Medium", "q": "An app automatically adds instances when CPU is high and removes them when demand drops. Which cloud benefit is this?", "code": null, "lang": "bash", "opts": ["Elasticity", "High availability", "Fault tolerance", "Disaster recovery"], "ans": 0, "exp": "Scalability is the ability to grow (vertical: bigger VM; horizontal: more VMs). Elasticity is scaling automatically, both out and in, as demand changes.", "tip": null, "type": "Concept"}, {"n": 6, "sub": "Availability Zones", "level": "Medium", "q": "What is an Availability Zone?", "code": null, "lang": "bash", "opts": ["A pair of regions in the same geography", "A physically separate datacenter (or group) within an Azure region, with independent power, cooling and networking", "A resource group", "A logical group of VMs within a single rack"], "ans": 1, "exp": "Zone-enabled regions have at least 3 zones. Spreading VMs across zones protects against a whole datacenter failing (VM SLA 99.99%).", "tip": null, "type": "Concept"}, {"n": 7, "sub": "Availability Sets", "level": "Hard", "q": "Which statement about Availability Sets is TRUE?", "code": null, "lang": "bash", "opts": ["They are the same as Scale Sets", "They protect against a whole datacenter failing", "VMs are spread across fault domains (separate racks/power) and update domains (rebooted at different times)", "They spread VMs across different regions"], "ans": 2, "exp": "Typically up to 3 fault domains and up to 20 update domains, with a 99.95% SLA for 2+ VMs. They protect within one datacenter only. Use Availability Zones for datacenter-level protection.", "tip": null, "type": "Concept"}, {"n": 8, "sub": "Resource Groups", "level": "Medium", "q": "Which statement about resource groups is TRUE?", "code": null, "lang": "bash", "opts": ["Resource groups can be nested", "Resources in a group must all be in the same region as the group", "A resource can be in multiple resource groups", "A resource can belong to only one resource group, and deleting the group deletes all its resources"], "ans": 3, "exp": "Resource groups can't be nested. The group's location only stores its metadata; resources inside can be in other regions. Resources can be moved between groups.", "tip": null, "type": "Concept"}, {"n": 9, "sub": "Azure Resource Manager", "level": "Medium", "q": "What is Azure Resource Manager (ARM)?", "code": null, "lang": "bash", "opts": ["A tool only for creating VMs", "The deployment and management layer that handles every request from the Portal, CLI, PowerShell and SDKs", "A billing dashboard", "A monitoring service for logs"], "ans": 1, "exp": "ARM gives consistent management, RBAC, tags and locks, and declarative templates (ARM JSON or Bicep) for repeatable deployments.", "tip": null, "type": "Concept"}, {"n": 10, "sub": "Azure Hierarchy", "level": "Easy", "q": "What is the correct Azure scope hierarchy from top to bottom?", "code": null, "lang": "bash", "opts": ["Subscriptions → Management groups → Resources → Resource groups", "Resources → Resource groups → Subscriptions → Management groups", "Management groups → Subscriptions → Resource groups → Resources", "Resource groups → Subscriptions → Management groups → Resources"], "ans": 2, "exp": "Policies and RBAC assignments made at a higher scope are inherited by lower scopes.", "tip": null, "type": "Concept"}, {"n": 11, "sub": "Azure CLI", "level": "Easy", "q": "Which Azure CLI command creates a resource group?", "code": null, "lang": "bash", "opts": ["`az rg new rg-training centralindia`", "`New-AzVM -Name rg-training`", "`az create group rg-training`", "`az group create --name rg-training --location centralindia`"], "ans": 3, "exp": "The PowerShell equivalent is `New-AzResourceGroup -Name rg-training -Location centralindia`.", "tip": null, "type": "Concept"}, {"n": 12, "sub": "Identity", "level": "Easy", "q": "Azure Active Directory has been renamed. What is its current name?", "code": null, "lang": "bash", "opts": ["Microsoft Entra ID", "Azure AD B2C", "Azure Identity Hub", "Microsoft Defender ID"], "ans": 0, "exp": "Microsoft renamed Azure AD to Microsoft Entra ID in 2023. Older exam questions may still say \"Azure AD\".", "tip": null, "type": "Concept"}, {"n": 13, "sub": "Identity", "level": "Medium", "q": "Which is the difference between authentication and authorization?", "code": null, "lang": "bash", "opts": ["They mean the same thing", "Authentication is only for admins", "Authorization happens first", "Authentication proves WHO you are; authorization decides WHAT you can access"], "ans": 3, "exp": "Entra ID authenticates users (passwords, MFA). Azure RBAC authorizes actions on resources (Owner, Contributor, Reader …).", "tip": null, "type": "Concept"}, {"n": 14, "sub": "RBAC", "level": "Medium", "q": "A developer must create and manage resources in a resource group but must NOT grant access to others. Which built-in role fits?", "code": null, "lang": "bash", "opts": ["Contributor", "User Access Administrator", "Owner", "Reader"], "ans": 0, "exp": "Owner = full access including role assignment. Contributor = manage everything except access. Reader = view only. User Access Administrator = manage access only.", "tip": null, "type": "Concept"}, {"n": 15, "sub": "Users & Groups", "level": "Medium", "q": "Which Entra ID group membership type adds users automatically based on attributes like department = \"Finance\"?", "code": null, "lang": "bash", "opts": ["Nested membership", "Dynamic membership", "Distribution list", "Assigned membership"], "ans": 1, "exp": "Dynamic groups evaluate rules on user/device attributes. They require Entra ID P1 or higher licensing.", "tip": null, "type": "Concept"}, {"n": 16, "sub": "Cost Management", "level": "Medium", "q": "Which tool estimates the monthly cost of a set of Azure services BEFORE you deploy them?", "code": null, "lang": "bash", "opts": ["Azure Monitor", "Azure Advisor", "Azure Pricing Calculator", "Azure Policy"], "ans": 2, "exp": "The TCO Calculator compares on-premises costs vs Azure. Cost Management + Billing tracks actual spending and budgets. Advisor gives cost-saving recommendations.", "tip": null, "type": "Concept"}, {"n": 17, "sub": "Governance", "level": "Medium", "q": "Which resource lock still lets you modify a resource but blocks deleting it?", "code": null, "lang": "bash", "opts": ["ReadOnly", "Tag lock", "Policy deny", "CanNotDelete (Delete lock)"], "ans": 3, "exp": "ReadOnly blocks both changes and deletion. Locks apply even to Owners until the lock is removed.", "tip": null, "type": "Concept"}, {"n": 18, "sub": "Azure Resource Manager", "level": "Medium", "q": "In this ARM template snippet, where is the storage account created?", "code": "{\n  \"type\": \"Microsoft.Storage/storageAccounts\",\n  \"apiVersion\": \"2023-01-01\",\n  \"name\": \"[parameters('storageName')]\",\n  \"location\": \"[resourceGroup().location]\",\n  \"sku\": { \"name\": \"Standard_LRS\" },\n  \"kind\": \"StorageV2\"\n}", "lang": "json", "opts": ["Always in East US", "In the same region as the resource group it's deployed to", "The template fails: location must be hard-coded", "In the region of the person's browser"], "ans": 1, "exp": "`resourceGroup().location` is an ARM template function that returns the target resource group's region. Templates are declarative and idempotent, so redeploying the same template gives the same result.", "tip": null, "type": "Code"}, {"n": 19, "sub": "Azure Resource Manager", "level": "Medium", "q": "What does this Bicep file do when deployed with `az deployment group create -g rg-training -f main.bicep`?", "code": "param location string = resourceGroup().location\nparam name string = 'bankdocs2026'\n\nresource sa 'Microsoft.Storage/storageAccounts@2023-01-01' = {\n  name: name\n  location: location\n  sku: { name: 'Standard_LRS' }\n  kind: 'StorageV2'\n}", "lang": "text", "opts": ["Creates (or updates) a StorageV2 account with LRS redundancy in rg-training's region", "Deletes the storage account", "Creates a VM", "Creates a new resource group"], "ans": 0, "exp": "Bicep is a simpler language that compiles to ARM JSON. `param` makes values reusable across environments.", "tip": null, "type": "Code"}, {"n": 20, "sub": "Azure CLI", "level": "Medium", "q": "What is the effect of running these commands?", "code": "az group list --output table\naz group delete --name rg-training --yes --no-wait", "lang": "bash", "opts": ["Resources are archived for 30 days", "The command fails because resources exist", "The resource group and every resource in it are deleted", "Only the empty group is deleted; resources move to Default"], "ans": 2, "exp": "Deleting a resource group deletes ALL resources inside it (unless a lock blocks it). `--yes` skips the confirmation prompt, so be careful in scripts.", "tip": null, "type": "Code"}, {"n": 21, "sub": "Governance", "level": "Medium", "q": "What happens when someone (even an Owner) runs the delete command after this lock is applied?", "code": "az lock create --name NoDelete --lock-type CanNotDelete --resource-group rg-prod\naz group delete --name rg-prod --yes", "lang": "bash", "opts": ["Only the lock is deleted", "The resource group is moved", "The delete succeeds because Owners bypass locks", "The delete fails until the lock is removed"], "ans": 3, "exp": "Locks override RBAC permissions. Remove the lock first (`az lock delete`) to delete the resource group.", "tip": null, "type": "Code"}]}</script>
+<script>
+(function(){
+const D = JSON.parse(document.getElementById('qdata').textContent);
+const L = ['A','B','C','D'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const md = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const plain = s => String(s).replace(/`([^`]+)`/g,'$1');
+
+/* ---------- tiny syntax highlighter ---------- */
+const KW = {
+  csharp:'abstract as async await base bool break byte case catch char checked class const continue decimal default delegate do double dynamic else enum event explicit extern false finally fixed float for foreach get goto if implicit in init int interface internal is lock long namespace new null object operator out override params private protected public readonly record ref required return sbyte sealed set short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void volatile when where while with yield from select let join on equals orderby group by into global file',
+  sql:'select from where group by having order asc desc insert into values update set delete create alter drop table view index procedure proc as begin end try catch print declare exec execute output join inner left right full outer on union all except intersect top distinct null is not and or in exists between like count sum avg min max over partition rank dense_rank row_number constraint foreign key references primary unique cascade add int varchar coalesce isnull case when then else with grant revoke truncate',
+  yaml:'trigger pool steps task inputs script stages stage jobs job variables branches include exclude vmImage displayName environment strategy deploy pr schedules name',
+  bash:'git az docker dotnet echo cd clone add commit push pull fetch merge rebase checkout switch branch stash reset revert log status tag login build run',
+  json:'true false null', text:''
+};
+const TYPES = /^(Console|Task|List|Dictionary|Stack|Queue|IEnumerable|Action|Func|Exception|StringBuilder|Regex|Math|Convert|JsonSerializer|Assert|CollectionAssert|IActionResult|Controller|HttpResponseData|HttpRequestData|BlobServiceClient|BlobClient|ServiceBusClient|ServiceBusSender|ServiceBusReceiver|ServiceBusReceivedMessage|ServiceBusMessage|TimerInfo|TaskOrchestrationContext|DateTime|Type|Guid|IDisposable|IComparable|StreamWriter|AuthorizationLevel|HttpStatusCode|EventArgs|ActionFilterAttribute|ActionExecutingContext|ActionExecutedContext|TestContext|WebApplication|Product|Student|Person|Account|Week|Shape|Base|Derived|Calc|User|OrderService|EmailSpy|IEmailService|IPaymentGateway|IGuidService|GuidService|HomeController|OrdersController|LogFilter)$/;
+function hl(code, lang){
+  const kw = new Set((KW[lang]||'').split(' ').filter(Boolean));
+  const ci = lang==='sql';
+  let re;
+  if(lang==='sql') re=/(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^']|'')*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w]*)/g;
+  else if(lang==='yaml'||lang==='bash'||lang==='text') re=/(#[^\n]*)|("[^"\n]*"|'[^'\n]*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w-]*)/g;
+  else re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(\$?@?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)')|(\b\d+(?:\.\d+)?[mMfFdDlL]?\b)|(@?[A-Za-z_][\w]*)/g;
+  let out='', last=0, m;
+  while((m=re.exec(code))){
+    out+=esc(code.slice(last,m.index));
+    const tok=m[0];
+    if(m[1]) out+='<span class="c">'+esc(tok)+'</span>';
+    else if(m[2]) out+='<span class="s">'+esc(tok)+'</span>';
+    else if(m[3]) out+='<span class="n">'+esc(tok)+'</span>';
+    else{
+      const w = ci?tok.toLowerCase():tok;
+      if(kw.has(w)) out+='<span class="k">'+esc(tok)+'</span>';
+      else if(lang==='csharp' && TYPES.test(tok)) out+='<span class="t">'+esc(tok)+'</span>';
+      else if(lang==='csharp' && /^[A-Z]/.test(tok) && code[re.lastIndex]==='(') out+='<span class="a">'+esc(tok)+'</span>';
+      else out+=esc(tok);
+    }
+    last=re.lastIndex;
+  }
+  return out+esc(code.slice(last));
+}
+
+/* ---------- header ---------- */
+document.getElementById('title').textContent = D.title;
+document.getElementById('blurb').textContent = D.blurb;
+const Q = D.questions;
+const cnt = k => Q.filter(q=>q.level===k).length;
+const nCode = Q.filter(q=>q.code).length;
+document.getElementById('stats').innerHTML =
+  `<span class="pill"><b>${Q.length}</b> questions</span><span class="pill"><b>${nCode}</b> code snippet</span>`+
+  `<span class="pill"><b>${Q.length-nCode}</b> concept</span><span class="pill">Easy <b>${cnt('Easy')}</b> · Medium <b>${cnt('Medium')}</b> · Hard <b>${cnt('Hard')}</b></span>`+
+  `<span class="pill">Syllabus: <b>${D.days}</b> day${D.days==1?'':'s'}</span>`;
+
+/* ---------- render ---------- */
+const list = document.getElementById('list'), jump = document.getElementById('jump');
+Q.forEach((q,i)=>{
+  const el = document.createElement('section');
+  el.className='q'; el.id='q'+q.n; el.dataset.i=i;
+  el.innerHTML =
+    `<div class="qhead"><span class="qno">Q${q.n}</span>`+
+    `<span class="tag ${q.code?'code':''}">${q.code?'Code snippet':'Concept'}</span>`+
+    `<span class="tag ${q.level}">${q.level}</span><span class="tag">${esc(q.sub)}</span>`+
+    `<button class="mini copyq" data-act="copyq">⧉ Copy question</button></div>`+
+    `<div class="qtext">${md(q.q)}</div>`+
+    (q.code?`<div class="codebox"><span class="lang">${esc(q.lang)}</span><button class="mini" data-act="copycode">⧉ Copy</button><pre><code style="all:unset">${hl(q.code,q.lang)}</code></pre></div>`:'')+
+    `<div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="L">${L[k]}</span><span>${md(o)}</span></button>`).join('')}</div>`+
+    `<div class="exp"><div class="ans">✅ Correct answer: ${L[q.ans]}</div><div>${md(q.exp)}</div>`+
+    (q.tip?`<div class="tip"><b>⚠ Version note / gotcha:</b> ${md(q.tip)}</div>`:'')+`</div>`;
+  list.appendChild(el);
+  const a=document.createElement('a'); a.href='#q'+q.n; a.textContent=q.n; a.id='j'+q.n; jump.appendChild(a);
+});
+
+/* ---------- state ---------- */
+const KEY='l1mcq:'+D.slug;
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+
+function paint(i){
+  const q=Q[i], el=list.children[i], pick=state[i], reveal=document.body.classList.contains('reveal');
+  const done = pick!==undefined;
+  el.classList.toggle('done',done);
+  el.querySelectorAll('.opt').forEach(b=>{
+    const k=+b.dataset.k;
+    b.classList.toggle('right',(done||reveal)&&k===q.ans);
+    b.classList.toggle('wrong',done&&k===pick&&k!==q.ans);
+  });
+  const ans=el.querySelector('.exp .ans');
+  if(done&&pick!==q.ans){ans.className='ans badv';ans.textContent=`❌ You chose ${L[pick]}. Correct answer: ${L[q.ans]}`;}
+  else{ans.className='ans';ans.textContent=`✅ Correct answer: ${L[q.ans]}`;}
+  const j=document.getElementById('j'+q.n);
+  j.classList.toggle('ok',done&&pick===q.ans); j.classList.toggle('bad',done&&pick!==q.ans);
+}
+function score(){
+  const keys=Object.keys(state), ok=keys.filter(i=>state[i]===Q[i].ans).length;
+  document.getElementById('score').innerHTML=`Answered <b>${keys.length}</b>/${Q.length} · Correct <b>${ok}</b>`+(keys.length?` · <b>${Math.round(ok*100/keys.length)}%</b>`:'');
+  document.getElementById('barFill').style.width=(keys.length*100/Q.length)+'%';
+}
+Q.forEach((_,i)=>paint(i)); score();
+
+list.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const el=b.closest('.q'), i=+el.dataset.i, q=Q[i];
+  if(b.classList.contains('opt')){
+    if(state[i]!==undefined||document.body.classList.contains('reveal')) return;
+    state[i]=+b.dataset.k; save(); paint(i); score();
+  } else if(b.dataset.act==='copycode'){ copy(q.code); }
+  else if(b.dataset.act==='copyq'){ copy(asText(q)); }
+});
+
+function asText(q){
+  return `Q${q.n}. ${plain(q.q)}\n`+(q.code?`\n${q.code}\n\n`:'')+
+    q.opts.map((o,k)=>`${L[k]}) ${plain(o)}`).join('\n')+
+    `\n\nAnswer: ${L[q.ans]}\nExplanation: ${plain(q.exp)}`+(q.tip?`\nNote: ${plain(q.tip)}`:'');
+}
+function copy(t){
+  const done=()=>{const s=$('#toast');s.classList.add('show');setTimeout(()=>s.classList.remove('show'),1100)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}
+  else fallback(t,done);
+}
+function fallback(t,done){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done();}
+
+/* ---------- filters ---------- */
+let fType='all', fLevel='all';
+function seg(id,cb){document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  [...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);filter();});}
+seg('fType',v=>fType=v); seg('fLevel',v=>fLevel=v);
+function filter(){
+  let shown=0;
+  Q.forEach((q,i)=>{const ok=(fType==='all'||q.type===fType)&&(fLevel==='all'||q.level===fLevel);
+    list.children[i].classList.toggle('hide',!ok); document.getElementById('j'+q.n).classList.toggle('hide',!ok); if(ok)shown++;});
+  document.getElementById('empty').style.display=shown?'none':'block';
+}
+
+$('#btnReveal').addEventListener('click',e=>{
+  const on=document.body.classList.toggle('reveal');
+  e.currentTarget.textContent=on?'🙈 Hide answers':'👁 Show all answers';
+  e.currentTarget.classList.toggle('primary',on);
+  Q.forEach((_,i)=>paint(i));
+});
+$('#btnReset').addEventListener('click',()=>{state={};save();Q.forEach((_,i)=>paint(i));score();window.scrollTo({top:0});});
+
+/* ---------- CSV export ---------- */
+$('#btnCsv').addEventListener('click',()=>{
+  const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const head=['S.No','Topic','Sub Topic','Question Type','Difficulty','Question','Code Snippet','Option A','Option B','Option C','Option D','Correct Option','Correct Answer','Explanation'];
+  const rows=Q.map(q=>[q.n,D.title,q.sub,q.code?'Code snippet':'Concept',q.level,plain(q.q),q.code||'',
+    ...q.opts.map(plain),L[q.ans],plain(q.opts[q.ans]),plain(q.exp)+(q.tip?' | Note: '+plain(q.tip):'')]);
+  const csv='﻿'+[head,...rows].map(r=>r.map(cell).join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=D.slug+'-mcq.csv'; document.body.appendChild(a); a.click(); a.remove();
+});
+})();
+</script>
+</body>
+</html>

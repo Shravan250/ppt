@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASP.NET Core MVC · L1 MCQ Bank · .NET Core with Azure</title>
+<style>
+:root{
+  --bg:#0d1117;--panel:#151b23;--panel2:#1c2330;--line:#2a3342;--text:#e6edf3;--muted:#8b98a9;
+  --accent:#2dd4bf;--accent2:#f59e0b;--ok:#22c55e;--okbg:rgba(34,197,94,.12);--bad:#ef4444;--badbg:rgba(239,68,68,.12);
+  --code:#0a0e14;--mono:"JetBrains Mono","Cascadia Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--accent)}
+.topnav{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;background:#0a0d12;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.topnav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid transparent}
+.topnav a:hover{color:var(--text);border-color:var(--line)}
+.topnav a.cur{color:#04201c;background:var(--accent);font-weight:600}
+.topnav a.home{color:var(--accent2)}
+header.hero{padding:28px 20px 18px;max-width:1080px;margin:0 auto}
+.kicker{color:var(--accent);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+h1{margin:6px 0 6px;font-size:28px;line-height:1.2}
+.blurb{color:var(--muted);margin:0 0 14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--muted)}
+.pill b{color:var(--text)}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toolbar .inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--muted);border:0;padding:6px 11px;font-size:13px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--panel2);color:var(--text)}
+.btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#04201c;border-color:var(--accent);font-weight:600}
+.spacer{flex:1}
+.score{font-size:13px;color:var(--muted)}
+.score b{color:var(--text)}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.jump{max-width:1080px;margin:14px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:5px}
+.jump a{width:32px;height:28px;display:grid;place-items:center;font-size:12px;text-decoration:none;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.jump a.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.jump a.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.jump a.hide{display:none}
+main{max-width:1080px;margin:0 auto;padding:16px 20px 60px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;scroll-margin-top:70px}
+.q.hide{display:none}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.qno{font-weight:700;color:var(--accent);margin-right:4px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.code{color:#93c5fd;border-color:#1e3a5f;background:#0f1d30}
+.tag.Easy{color:#86efac;border-color:#14532d}
+.tag.Medium{color:#fcd34d;border-color:#713f12}
+.tag.Hard{color:#fca5a5;border-color:#7f1d1d}
+.qhead .copyq{margin-left:auto}
+.mini{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;font-size:11.5px;padding:3px 8px;cursor:pointer}
+.mini:hover{color:var(--text);border-color:var(--accent)}
+.qtext{font-size:15.5px;font-weight:500;margin:2px 0 12px}
+code{font-family:var(--mono);font-size:.9em;background:var(--code);border:1px solid var(--line);padding:1px 5px;border-radius:5px;color:#e5c07b}
+.codebox{position:relative;margin:0 0 14px}
+.codebox pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13.2px/1.6 var(--mono);color:#d4d4d4;tab-size:4}
+.codebox .lang{position:absolute;top:8px;right:76px;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.codebox .mini{position:absolute;top:6px;right:8px;background:var(--panel2)}
+.k{color:#c678dd}.t{color:#4ec9b0}.s{color:#ce9178}.n{color:#b5cea8}.c{color:#6a9955;font-style:italic}.a{color:#dcdcaa}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit}
+.opt:hover{border-color:#3d4b60}
+.opt .L{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:#0f141b;border:1px solid var(--line);color:var(--muted)}
+.opt code{white-space:pre-wrap}
+.q.done .opt{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .L{background:var(--ok);color:#03210f;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .L{background:var(--bad);color:#2a0606;border-color:var(--bad)}
+.exp{display:none;margin-top:12px;border-left:3px solid var(--ok);background:rgba(34,197,94,.06);border-radius:0 10px 10px 0;padding:10px 14px}
+.q.done .exp,body.reveal .exp{display:block}
+.exp .ans{font-weight:700;color:var(--ok);margin-bottom:4px}
+.exp .ans.badv{color:var(--bad)}
+.tip{margin-top:8px;border-left:3px solid var(--accent2);background:rgba(245,158,11,.07);border-radius:0 8px 8px 0;padding:8px 12px;font-size:14px}
+.tip b{color:var(--accent2)}
+.empty{color:var(--muted);text-align:center;padding:40px 0;display:none}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent);color:#04201c;font-weight:600;padding:8px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:640px){h1{font-size:23px}.q{padding:14px}.toolbar .inner{gap:6px}}
+@media print{
+  .topnav,.toolbar,.jump,.mini,.toast{display:none!important}
+  body{background:#fff;color:#000}
+  .q{break-inside:avoid;border-color:#bbb;background:#fff}
+  .opt{background:#fff;color:#000;border-color:#ccc}
+  .codebox pre{background:#f6f8fa;color:#000;border-color:#ccc}
+  .exp{display:block!important;color:#000}
+  code{background:#f2f2f2;color:#000}
+}
+</style>
+</head>
+<body>
+<nav class="topnav"><a class="home" href="index.html">⌂ All topics</a><a href="01-programming-foundation.html">Programming Foundation</a><a href="02-dotnet8-csharp12.html">.NET 8 and C# 12</a><a href="03-unit-testing-tdd.html">Unit Testing and TDD</a><a href="04-git.html">Git</a><a href="05-rdbms-sql-server.html">RDBMS &amp; SQL Server</a><a href="06-linq-ef-core.html">LINQ and Entity Framework Core</a><a href="07-aspnet-core-mvc.html" class="cur">ASP.NET Core MVC</a><a href="08-azure-devops.html">Azure DevOps</a><a href="09-cloud-azure-fundamentals.html">Cloud Computing &amp; Azure Fundamentals</a><a href="10-cloud-networking-storage.html">Cloud Networking &amp; Storage</a><a href="11-azure-paas-services.html">Azure PaaS Services</a></nav>
+<header class="hero">
+  <div class="kicker">Capgemini L1 · .NET Core with Azure · iMocha-style MCQs</div>
+  <h1 id="title"></h1>
+  <p class="blurb" id="blurb"></p>
+  <div class="stats" id="stats"></div>
+  <p class="blurb" style="font-size:12.5px;margin:12px 0 0">Note: for readability, snippets show helper types and methods above the calling code. Assume each snippet sits in a valid program with the usual usings (System, System.Linq, System.Text, System.Text.Json, etc.), unless the question is about a compile error.</p>
+</header>
+<div class="toolbar">
+  <div class="inner">
+    <div class="seg" id="fType"><button data-v="all" class="on">All</button><button data-v="Code">Code snippet</button><button data-v="Concept">Concept</button></div>
+    <div class="seg" id="fLevel"><button data-v="all" class="on">Any level</button><button data-v="Easy">Easy</button><button data-v="Medium">Medium</button><button data-v="Hard">Hard</button></div>
+    <button class="btn" id="btnReveal" title="Trainer mode: show every answer and explanation">👁 Show all answers</button>
+    <button class="btn" id="btnReset">↺ Reset</button>
+    <button class="btn" id="btnCsv" title="Download questions as CSV for bulk upload">⬇ CSV</button>
+    <span class="spacer"></span>
+    <span class="score" id="score"></span>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</div>
+<div class="jump" id="jump"></div>
+<main id="list"></main>
+<div class="empty" id="empty">No questions match these filters.</div>
+<footer>
+  Practice mode: pick an option to lock your answer and see the explanation. Trainer mode (“Show all answers”) reveals everything and is print-friendly (Ctrl+P).
+  Answers apply to .NET 8 / C# 12 and the Azure portal as of late 2026. Azure SKUs and names change, so check the version notes marked ⚠.
+</footer>
+<div class="toast" id="toast">Copied</div>
+
+<script id="qdata" type="application/json">{"slug": "07-aspnet-core-mvc", "title": "ASP.NET Core MVC", "days": 3, "blurb": "Program file, middleware pipeline, DI, routing, controllers, views, ViewBag/ViewData/TempData, validation, filters, session, auth/JWT, Docker & microservices", "questions": [{"n": 1, "sub": "Middleware", "level": "Hard", "q": "A request hits this pipeline. What is written to the console?", "code": "app.Use(async (ctx, next) => { Console.Write(\"A\"); await next(); Console.Write(\"B\"); });\napp.Use(async (ctx, next) => { Console.Write(\"C\"); await next(); Console.Write(\"D\"); });\napp.Run(ctx => { Console.Write(\"E\"); return Task.CompletedTask; });", "lang": "csharp", "opts": ["ACE", "ABCDE", "ACEDB", "ACDBE"], "ans": 2, "exp": "Middleware runs in the order it's added. Code before `await next()` runs on the way in (A, C), `app.Run` is terminal (E), and code after `next()` runs on the way out in reverse (D, B).", "tip": null, "type": "Code"}, {"n": 2, "sub": "Middleware", "level": "Medium", "q": "What happens to the middleware registered AFTER `app.Run(...)`?", "code": "app.Run(async ctx => await ctx.Response.WriteAsync(\"Hello\"));\napp.Use(async (ctx, next) => { Console.WriteLine(\"Logging\"); await next(); });", "lang": "csharp", "opts": ["The app fails to start", "It runs after app.Run completes", "It runs before app.Run", "It never runs, because app.Run is terminal and doesn't call next"], "ans": 3, "exp": "`app.Run` short-circuits the pipeline. Any `Use`/`Map` added after it is never reached for that branch.", "tip": null, "type": "Code"}, {"n": 3, "sub": "Middleware", "level": "Medium", "q": "What is the correct order of these middleware calls in Program.cs?", "code": null, "lang": "csharp", "opts": ["UseStaticFiles → UseRouting → UseAuthentication → UseAuthorization → MapControllerRoute", "UseAuthorization → UseAuthentication → UseRouting → UseStaticFiles → MapControllerRoute", "MapControllerRoute → UseRouting → UseAuthentication → UseAuthorization → UseStaticFiles", "UseRouting → UseAuthorization → UseAuthentication → UseStaticFiles → MapControllerRoute"], "ans": 0, "exp": "Authentication (who are you?) must come before Authorization (are you allowed?), and both between UseRouting and the endpoint mapping. Static files go early so they skip auth.", "tip": null, "type": "Concept"}, {"n": 4, "sub": "Program File", "level": "Easy", "q": "In the .NET 8 minimal hosting model, which line starts building the web application?", "code": null, "lang": "csharp", "opts": ["`Application.Run(new Form1());`", "`var builder = WebApplication.CreateBuilder(args);`", "`var host = new WebHostBuilder().UseStartup<Startup>();`", "`var app = new MvcApplication();`"], "ans": 1, "exp": "builder.Services registers services, `var app = builder.Build();` builds the app, then the middleware is configured on `app`, and `app.Run();` starts it. Startup.cs is optional now.", "tip": null, "type": "Concept"}, {"n": 5, "sub": "Dependency Injection", "level": "Medium", "q": "A service is registered as Scoped and injected twice into the same controller for ONE request. What is `Same`?", "code": "builder.Services.AddScoped<IGuidService, GuidService>();\n\npublic class HomeController : Controller\n{\n    public bool Same { get; }\n    public HomeController(IGuidService a, IGuidService b) => Same = a.Id == b.Id;\n}", "lang": "csharp", "opts": ["Throws InvalidOperationException", "True", "False", "Depends on the browser"], "ans": 1, "exp": "Scoped = one instance per request (scope). Transient = a new instance every time it's injected (Same would be False). Singleton = one instance for the app's lifetime.", "tip": null, "type": "Code"}, {"n": 6, "sub": "Dependency Injection", "level": "Hard", "q": "A Singleton service takes a Scoped `DbContext` in its constructor. What happens in the Development environment?", "code": null, "lang": "csharp", "opts": ["A new DbContext is created per request automatically", "It works perfectly", "InvalidOperationException: cannot consume scoped service from singleton (scope validation)", "A compile-time error occurs"], "ans": 2, "exp": "This is a captive dependency: the singleton would hold one DbContext forever. ASP.NET Core validates scopes in Development and throws at startup or resolve time. Fix: make the service scoped or use IServiceScopeFactory.", "tip": null, "type": "Concept"}, {"n": 7, "sub": "Routing", "level": "Easy", "q": "With the default conventional route below, which action handles the URL `/Products/Details/5`?", "code": "app.MapControllerRoute(\n    name: \"default\",\n    pattern: \"{controller=Home}/{action=Index}/{id?}\");", "lang": "csharp", "opts": ["`ProductsController.Details(int id)` with id = 5", "`ProductsController.Index()`", "`HomeController.Products(5)`", "`DetailsController.Products(5)`"], "ans": 0, "exp": "Segments map to {controller}/{action}/{id}. The URL `/` maps to Home/Index because of the defaults.", "tip": null, "type": "Code"}, {"n": 8, "sub": "Attribute Routing", "level": "Medium", "q": "Which URL calls `Get` with id = 7, and what does `/api/orders/abc` return?", "code": "[Route(\"api/[controller]\")]\npublic class OrdersController : Controller\n{\n    [HttpGet(\"{id:int}\")]\n    public IActionResult Get(int id) => Ok(id);\n}", "lang": "csharp", "opts": ["`/orders/get/7`; abc returns 400", "`/api/OrdersController/7`; abc returns 500", "`/api/orders?id=7`; abc returns 200", "`/api/orders/7`; /api/orders/abc returns 404"], "ans": 3, "exp": "`[controller]` is replaced by the controller name without the \"Controller\" suffix. The `{id:int}` constraint means \"abc\" doesn't match any route → 404 Not Found.", "tip": null, "type": "Code"}, {"n": 9, "sub": "Action Return Types", "level": "Medium", "q": "For `return View();` in `ProductsController.Edit()`, where does the view engine look FIRST?", "code": null, "lang": "csharp", "opts": ["/Pages/Edit.cshtml", "/Views/Products/Edit.cshtml", "/wwwroot/Edit.html", "/Views/Shared/Edit.cshtml"], "ans": 1, "exp": "It searches /Views/{Controller}/{Action}.cshtml first, then /Views/Shared/{Action}.cshtml. If neither exists you get an InvalidOperationException listing the searched locations.", "tip": null, "type": "Concept"}, {"n": 10, "sub": "Action Return Types", "level": "Easy", "q": "Which helper returns HTTP 302 and sends the browser to another action?", "code": null, "lang": "csharp", "opts": ["`Json(\"Index\")`", "`Content(\"Index\")`", "`View(\"Index\")`", "`RedirectToAction(\"Index\")`"], "ans": 3, "exp": "RedirectToAction returns RedirectToActionResult (302). It's used in the Post-Redirect-Get pattern after a successful form POST.", "tip": null, "type": "Concept"}, {"n": 11, "sub": "ViewBag, ViewData, TempData", "level": "Hard", "q": "What does the Index view show for `@ViewBag.Msg` after this action runs?", "code": "[HttpPost]\npublic IActionResult Save(Product p)\n{\n    ViewBag.Msg = \"Saved!\";\n    return RedirectToAction(\"Index\");\n}", "lang": "csharp", "opts": ["Nothing (null), because ViewBag doesn't survive a redirect", "The text ViewBag.Msg", "Saved!", "An exception is thrown"], "ans": 0, "exp": "ViewBag/ViewData live only for the CURRENT request. A redirect starts a new request. Use `TempData[\"Msg\"]`, which survives until it's read once.", "tip": null, "type": "Code"}, {"n": 12, "sub": "ViewBag, ViewData, TempData", "level": "Medium", "q": "Which statement about ViewData and ViewBag is TRUE?", "code": null, "lang": "csharp", "opts": ["ViewBag survives redirects", "ViewData needs a session", "ViewBag is a dynamic wrapper over ViewData, so they share the same data", "ViewData is strongly typed and ViewBag is not"], "ans": 2, "exp": "`ViewData[\"Title\"]` and `ViewBag.Title` read the same entry. ViewData needs casting; ViewBag is dynamic (no IntelliSense, runtime errors). Prefer strongly typed ViewModels.", "tip": null, "type": "Concept"}, {"n": 13, "sub": "Strongly Typed Views", "level": "Easy", "q": "Which directive makes a Razor view strongly typed to a list of products?", "code": null, "lang": "csharp", "opts": ["`@using List<Product>`", "`@inherits Product`", "`@Model List<Product>`", "`@model List<Product>`"], "ans": 3, "exp": "Lowercase `@model` declares the type; uppercase `Model` accesses the instance, e.g. `@foreach (var p in Model)`.", "tip": null, "type": "Concept"}, {"n": 14, "sub": "Layout & Shared Files", "level": "Medium", "q": "What is the purpose of `_ViewStart.cshtml` and `_ViewImports.cshtml`?", "code": null, "lang": "csharp", "opts": ["They are only used in Razor Pages, not MVC", "Both define the HTML layout", "_ViewStart runs before each view (e.g. sets Layout); _ViewImports holds shared @using and @addTagHelper directives", "_ViewImports sets the Layout; _ViewStart registers services"], "ans": 2, "exp": "They apply to all views in their folder and subfolders. Layout pages must call `@RenderBody()`; optional sections use `@RenderSection(\"Scripts\", required: false)`.", "tip": null, "type": "Concept"}, {"n": 15, "sub": "Validation", "level": "Medium", "q": "A POST arrives with `Name` empty. What does the action do?", "code": "public class Product\n{\n    [Required, StringLength(50)]\n    public string Name { get; set; }\n}\n\n[HttpPost]\npublic IActionResult Create(Product p)\n{\n    if (!ModelState.IsValid) return View(p);\n    _repo.Add(p);\n    return RedirectToAction(\"Index\");\n}", "lang": "csharp", "opts": ["Returns the same view with validation errors, because ModelState.IsValid is false", "Returns HTTP 500", "Saves the product with an empty name", "Throws ValidationException"], "ans": 0, "exp": "Model binding runs data annotation validation and fills ModelState. Server-side checks are needed even with client-side validation (jquery.validate.unobtrusive), which can be bypassed.", "tip": null, "type": "Code"}, {"n": 16, "sub": "Filters", "level": "Medium", "q": "Which filter type runs FIRST in the MVC filter pipeline?", "code": null, "lang": "csharp", "opts": ["Result filter", "Authorization filter", "Action filter", "Exception filter"], "ans": 1, "exp": "Order: Authorization → Resource → (model binding) → Action → Result. Exception filters handle unhandled exceptions from earlier stages.", "tip": null, "type": "Concept"}, {"n": 17, "sub": "Filters", "level": "Medium", "q": "In what order are the messages logged when an action decorated with `[LogFilter]` runs?", "code": "public class LogFilter : ActionFilterAttribute\n{\n    public override void OnActionExecuting(ActionExecutingContext c) => Console.WriteLine(\"Before\");\n    public override void OnActionExecuted(ActionExecutedContext c)  => Console.WriteLine(\"After\");\n}", "lang": "csharp", "opts": ["After → action body → Before", "action body → Before → After", "Before → After → action body", "Before → action body → After"], "ans": 3, "exp": "`OnActionExecuting` runs before the action method, `OnActionExecuted` right after it (before the result executes).", "tip": null, "type": "Code"}, {"n": 18, "sub": "Static Content & Config", "level": "Easy", "q": "Where must CSS/JS/images be placed to be served by `app.UseStaticFiles()` by default?", "code": null, "lang": "csharp", "opts": ["bin folder", "wwwroot folder", "Views/Shared", "Controllers folder"], "ans": 1, "exp": "UseStaticFiles serves files from the web root (wwwroot). `~/css/site.css` in a view maps to wwwroot/css/site.css.", "tip": null, "type": "Concept"}, {"n": 19, "sub": "Static Content & Config", "level": "Medium", "q": "Which statement about `launchSettings.json` is TRUE?", "code": null, "lang": "csharp", "opts": ["It's deployed to production and holds the connection string", "It is required by Azure App Service", "It's used only for local development launch profiles and is not deployed", "It replaces appsettings.json"], "ans": 2, "exp": "launchSettings.json sets ports and ASPNETCORE_ENVIRONMENT for local runs. Runtime settings live in appsettings.json / appsettings.{Environment}.json and environment variables.", "tip": null, "type": "Concept"}, {"n": 20, "sub": "Static Content & Config", "level": "Easy", "q": "How do you read the connection string \"BankDb\" from appsettings.json?", "code": "{\n  \"ConnectionStrings\": {\n    \"BankDb\": \"Server=.;Database=Bank;Trusted_Connection=True;TrustServerCertificate=True\"\n  }\n}", "lang": "json", "opts": ["`builder.Configuration.GetConnectionString(\"BankDb\")`", "`app.Settings.BankDb`", "`Environment.GetConnectionString(\"BankDb\")`", "`ConfigurationManager.AppSettings[\"BankDb\"]`"], "ans": 0, "exp": "GetConnectionString reads the `ConnectionStrings:BankDb` key. `ConfigurationManager.AppSettings` is the old .NET Framework web.config API.", "tip": null, "type": "Code"}, {"n": 21, "sub": "Session & TempData", "level": "Medium", "q": "`HttpContext.Session.SetString(\"user\", \"gopi\")` throws InvalidOperationException (Session has not been configured). What is missing?", "code": null, "lang": "csharp", "opts": ["`builder.Services.AddSession()` (plus a distributed cache) and `app.UseSession()`", "`[Session]` attribute on the controller", "`app.UseCookiePolicy()` only", "A session table in SQL Server"], "ans": 0, "exp": "Session needs services (`AddDistributedMemoryCache()` + `AddSession()`) and middleware (`app.UseSession()` after UseRouting, before endpoints).", "tip": null, "type": "Concept"}, {"n": 22, "sub": "Authentication & JWT", "level": "Medium", "q": "Which statement about a JWT is TRUE?", "code": null, "lang": "csharp", "opts": ["It is stored only on the server", "It cannot have an expiry time", "The payload is encrypted, so passwords can be stored in it", "It has three Base64Url parts (header.payload.signature); the payload is encoded, NOT encrypted"], "ans": 3, "exp": "Anyone can decode the payload. The signature only proves it wasn't tampered with. Never put secrets in claims, and always set `exp`.", "tip": null, "type": "Concept"}, {"n": 23, "sub": "Authentication & JWT", "level": "Medium", "q": "Which code registers JWT bearer authentication in Program.cs?", "code": null, "lang": "csharp", "opts": ["`[Jwt]` on every controller", "`builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o => { ... });`", "`builder.Services.AddSession().AddJwt();`", "`app.UseJwt();` only"], "ans": 1, "exp": "AddJwtBearer configures TokenValidationParameters (issuer, audience, signing key). You also need `app.UseAuthentication()` and `app.UseAuthorization()`.", "tip": null, "type": "Concept"}, {"n": 24, "sub": "Authorization", "level": "Medium", "q": "A controller has `[Authorize(Roles = \"Admin\")]`. One action is marked `[AllowAnonymous]`. Who can call that action?", "code": null, "lang": "csharp", "opts": ["Nobody", "Only Admins", "Anyone, including unauthenticated users", "Only authenticated users"], "ans": 2, "exp": "`[AllowAnonymous]` overrides `[Authorize]` at the controller level for that action.", "tip": null, "type": "Concept"}, {"n": 25, "sub": "View Components", "level": "Medium", "q": "How is a View Component named `CartSummary` rendered from a Razor view?", "code": null, "lang": "csharp", "opts": ["`@RenderSection(\"CartSummary\")`", "`@Html.Partial(\"CartSummary\")`", "`@Component.Load<CartSummary>()`", "`@await Component.InvokeAsync(\"CartSummary\")`"], "ans": 3, "exp": "A view component class (CartSummaryViewComponent) has `Invoke`/`InvokeAsync` and returns a view from Views/Shared/Components/CartSummary/Default.cshtml. It can also be used as a tag helper `<vc:cart-summary />`.", "tip": null, "type": "Concept"}, {"n": 26, "sub": "Areas", "level": "Easy", "q": "How do you mark a controller as part of the `Admin` area?", "code": null, "lang": "csharp", "opts": ["`[Area(\"Admin\")]` on the controller", "Inherit from AdminController", "Put it in a folder named Admin only", "`[Route(\"Admin\")]` only"], "ans": 0, "exp": "Areas also need a route: `pattern: \"{area:exists}/{controller=Home}/{action=Index}/{id?}\"`.", "tip": null, "type": "Concept"}, {"n": 27, "sub": "Docker & Microservices", "level": "Medium", "q": "Which base image is used in the final stage of a Dockerfile for an ASP.NET Core 8 app?", "code": null, "lang": "csharp", "opts": ["`mcr.microsoft.com/dotnet/sdk:8.0` only", "`mcr.microsoft.com/windows/servercore:ltsc2022`", "`mcr.microsoft.com/dotnet/aspnet:8.0`", "`node:20`"], "ans": 2, "exp": "Multi-stage build: compile with the larger `sdk` image, then copy the published output into the smaller `aspnet` runtime image.", "tip": null, "type": "Concept"}, {"n": 28, "sub": "Docker & Microservices", "level": "Medium", "q": "Why choose .NET (Core) over .NET Framework for new Docker microservices?", "code": null, "lang": "csharp", "opts": [".NET Framework supports Linux containers better", ".NET runs in small Linux containers, is cross-platform and lightweight; .NET Framework needs Windows containers", "Docker doesn't support .NET at all", ".NET Framework images are smaller"], "ans": 1, "exp": "Choose .NET Framework containers only for existing apps that depend on Windows-only APIs (WCF server, Web Forms, etc.).", "tip": null, "type": "Concept"}, {"n": 29, "sub": "Web Sockets", "level": "Easy", "q": "Which middleware call enables WebSocket support in ASP.NET Core?", "code": null, "lang": "csharp", "opts": ["`app.UseSignalR();`", "`app.UseWebSockets();`", "`app.UseHttpsRedirection();`", "`builder.Services.AddWebSockets();` only"], "ans": 1, "exp": "Then check `context.WebSockets.IsWebSocketRequest` and call `AcceptWebSocketAsync()`. SignalR is a higher-level library built on top of WebSockets.", "tip": null, "type": "Concept"}]}</script>
+<script>
+(function(){
+const D = JSON.parse(document.getElementById('qdata').textContent);
+const L = ['A','B','C','D'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const md = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const plain = s => String(s).replace(/`([^`]+)`/g,'$1');
+
+/* ---------- tiny syntax highlighter ---------- */
+const KW = {
+  csharp:'abstract as async await base bool break byte case catch char checked class const continue decimal default delegate do double dynamic else enum event explicit extern false finally fixed float for foreach get goto if implicit in init int interface internal is lock long namespace new null object operator out override params private protected public readonly record ref required return sbyte sealed set short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void volatile when where while with yield from select let join on equals orderby group by into global file',
+  sql:'select from where group by having order asc desc insert into values update set delete create alter drop table view index procedure proc as begin end try catch print declare exec execute output join inner left right full outer on union all except intersect top distinct null is not and or in exists between like count sum avg min max over partition rank dense_rank row_number constraint foreign key references primary unique cascade add int varchar coalesce isnull case when then else with grant revoke truncate',
+  yaml:'trigger pool steps task inputs script stages stage jobs job variables branches include exclude vmImage displayName environment strategy deploy pr schedules name',
+  bash:'git az docker dotnet echo cd clone add commit push pull fetch merge rebase checkout switch branch stash reset revert log status tag login build run',
+  json:'true false null', text:''
+};
+const TYPES = /^(Console|Task|List|Dictionary|Stack|Queue|IEnumerable|Action|Func|Exception|StringBuilder|Regex|Math|Convert|JsonSerializer|Assert|CollectionAssert|IActionResult|Controller|HttpResponseData|HttpRequestData|BlobServiceClient|BlobClient|ServiceBusClient|ServiceBusSender|ServiceBusReceiver|ServiceBusReceivedMessage|ServiceBusMessage|TimerInfo|TaskOrchestrationContext|DateTime|Type|Guid|IDisposable|IComparable|StreamWriter|AuthorizationLevel|HttpStatusCode|EventArgs|ActionFilterAttribute|ActionExecutingContext|ActionExecutedContext|TestContext|WebApplication|Product|Student|Person|Account|Week|Shape|Base|Derived|Calc|User|OrderService|EmailSpy|IEmailService|IPaymentGateway|IGuidService|GuidService|HomeController|OrdersController|LogFilter)$/;
+function hl(code, lang){
+  const kw = new Set((KW[lang]||'').split(' ').filter(Boolean));
+  const ci = lang==='sql';
+  let re;
+  if(lang==='sql') re=/(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^']|'')*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w]*)/g;
+  else if(lang==='yaml'||lang==='bash'||lang==='text') re=/(#[^\n]*)|("[^"\n]*"|'[^'\n]*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w-]*)/g;
+  else re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(\$?@?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)')|(\b\d+(?:\.\d+)?[mMfFdDlL]?\b)|(@?[A-Za-z_][\w]*)/g;
+  let out='', last=0, m;
+  while((m=re.exec(code))){
+    out+=esc(code.slice(last,m.index));
+    const tok=m[0];
+    if(m[1]) out+='<span class="c">'+esc(tok)+'</span>';
+    else if(m[2]) out+='<span class="s">'+esc(tok)+'</span>';
+    else if(m[3]) out+='<span class="n">'+esc(tok)+'</span>';
+    else{
+      const w = ci?tok.toLowerCase():tok;
+      if(kw.has(w)) out+='<span class="k">'+esc(tok)+'</span>';
+      else if(lang==='csharp' && TYPES.test(tok)) out+='<span class="t">'+esc(tok)+'</span>';
+      else if(lang==='csharp' && /^[A-Z]/.test(tok) && code[re.lastIndex]==='(') out+='<span class="a">'+esc(tok)+'</span>';
+      else out+=esc(tok);
+    }
+    last=re.lastIndex;
+  }
+  return out+esc(code.slice(last));
+}
+
+/* ---------- header ---------- */
+document.getElementById('title').textContent = D.title;
+document.getElementById('blurb').textContent = D.blurb;
+const Q = D.questions;
+const cnt = k => Q.filter(q=>q.level===k).length;
+const nCode = Q.filter(q=>q.code).length;
+document.getElementById('stats').innerHTML =
+  `<span class="pill"><b>${Q.length}</b> questions</span><span class="pill"><b>${nCode}</b> code snippet</span>`+
+  `<span class="pill"><b>${Q.length-nCode}</b> concept</span><span class="pill">Easy <b>${cnt('Easy')}</b> · Medium <b>${cnt('Medium')}</b> · Hard <b>${cnt('Hard')}</b></span>`+
+  `<span class="pill">Syllabus: <b>${D.days}</b> day${D.days==1?'':'s'}</span>`;
+
+/* ---------- render ---------- */
+const list = document.getElementById('list'), jump = document.getElementById('jump');
+Q.forEach((q,i)=>{
+  const el = document.createElement('section');
+  el.className='q'; el.id='q'+q.n; el.dataset.i=i;
+  el.innerHTML =
+    `<div class="qhead"><span class="qno">Q${q.n}</span>`+
+    `<span class="tag ${q.code?'code':''}">${q.code?'Code snippet':'Concept'}</span>`+
+    `<span class="tag ${q.level}">${q.level}</span><span class="tag">${esc(q.sub)}</span>`+
+    `<button class="mini copyq" data-act="copyq">⧉ Copy question</button></div>`+
+    `<div class="qtext">${md(q.q)}</div>`+
+    (q.code?`<div class="codebox"><span class="lang">${esc(q.lang)}</span><button class="mini" data-act="copycode">⧉ Copy</button><pre><code style="all:unset">${hl(q.code,q.lang)}</code></pre></div>`:'')+
+    `<div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="L">${L[k]}</span><span>${md(o)}</span></button>`).join('')}</div>`+
+    `<div class="exp"><div class="ans">✅ Correct answer: ${L[q.ans]}</div><div>${md(q.exp)}</div>`+
+    (q.tip?`<div class="tip"><b>⚠ Version note / gotcha:</b> ${md(q.tip)}</div>`:'')+`</div>`;
+  list.appendChild(el);
+  const a=document.createElement('a'); a.href='#q'+q.n; a.textContent=q.n; a.id='j'+q.n; jump.appendChild(a);
+});
+
+/* ---------- state ---------- */
+const KEY='l1mcq:'+D.slug;
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+
+function paint(i){
+  const q=Q[i], el=list.children[i], pick=state[i], reveal=document.body.classList.contains('reveal');
+  const done = pick!==undefined;
+  el.classList.toggle('done',done);
+  el.querySelectorAll('.opt').forEach(b=>{
+    const k=+b.dataset.k;
+    b.classList.toggle('right',(done||reveal)&&k===q.ans);
+    b.classList.toggle('wrong',done&&k===pick&&k!==q.ans);
+  });
+  const ans=el.querySelector('.exp .ans');
+  if(done&&pick!==q.ans){ans.className='ans badv';ans.textContent=`❌ You chose ${L[pick]}. Correct answer: ${L[q.ans]}`;}
+  else{ans.className='ans';ans.textContent=`✅ Correct answer: ${L[q.ans]}`;}
+  const j=document.getElementById('j'+q.n);
+  j.classList.toggle('ok',done&&pick===q.ans); j.classList.toggle('bad',done&&pick!==q.ans);
+}
+function score(){
+  const keys=Object.keys(state), ok=keys.filter(i=>state[i]===Q[i].ans).length;
+  document.getElementById('score').innerHTML=`Answered <b>${keys.length}</b>/${Q.length} · Correct <b>${ok}</b>`+(keys.length?` · <b>${Math.round(ok*100/keys.length)}%</b>`:'');
+  document.getElementById('barFill').style.width=(keys.length*100/Q.length)+'%';
+}
+Q.forEach((_,i)=>paint(i)); score();
+
+list.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const el=b.closest('.q'), i=+el.dataset.i, q=Q[i];
+  if(b.classList.contains('opt')){
+    if(state[i]!==undefined||document.body.classList.contains('reveal')) return;
+    state[i]=+b.dataset.k; save(); paint(i); score();
+  } else if(b.dataset.act==='copycode'){ copy(q.code); }
+  else if(b.dataset.act==='copyq'){ copy(asText(q)); }
+});
+
+function asText(q){
+  return `Q${q.n}. ${plain(q.q)}\n`+(q.code?`\n${q.code}\n\n`:'')+
+    q.opts.map((o,k)=>`${L[k]}) ${plain(o)}`).join('\n')+
+    `\n\nAnswer: ${L[q.ans]}\nExplanation: ${plain(q.exp)}`+(q.tip?`\nNote: ${plain(q.tip)}`:'');
+}
+function copy(t){
+  const done=()=>{const s=$('#toast');s.classList.add('show');setTimeout(()=>s.classList.remove('show'),1100)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}
+  else fallback(t,done);
+}
+function fallback(t,done){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done();}
+
+/* ---------- filters ---------- */
+let fType='all', fLevel='all';
+function seg(id,cb){document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  [...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);filter();});}
+seg('fType',v=>fType=v); seg('fLevel',v=>fLevel=v);
+function filter(){
+  let shown=0;
+  Q.forEach((q,i)=>{const ok=(fType==='all'||q.type===fType)&&(fLevel==='all'||q.level===fLevel);
+    list.children[i].classList.toggle('hide',!ok); document.getElementById('j'+q.n).classList.toggle('hide',!ok); if(ok)shown++;});
+  document.getElementById('empty').style.display=shown?'none':'block';
+}
+
+$('#btnReveal').addEventListener('click',e=>{
+  const on=document.body.classList.toggle('reveal');
+  e.currentTarget.textContent=on?'🙈 Hide answers':'👁 Show all answers';
+  e.currentTarget.classList.toggle('primary',on);
+  Q.forEach((_,i)=>paint(i));
+});
+$('#btnReset').addEventListener('click',()=>{state={};save();Q.forEach((_,i)=>paint(i));score();window.scrollTo({top:0});});
+
+/* ---------- CSV export ---------- */
+$('#btnCsv').addEventListener('click',()=>{
+  const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const head=['S.No','Topic','Sub Topic','Question Type','Difficulty','Question','Code Snippet','Option A','Option B','Option C','Option D','Correct Option','Correct Answer','Explanation'];
+  const rows=Q.map(q=>[q.n,D.title,q.sub,q.code?'Code snippet':'Concept',q.level,plain(q.q),q.code||'',
+    ...q.opts.map(plain),L[q.ans],plain(q.opts[q.ans]),plain(q.exp)+(q.tip?' | Note: '+plain(q.tip):'')]);
+  const csv='﻿'+[head,...rows].map(r=>r.map(cell).join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=D.slug+'-mcq.csv'; document.body.appendChild(a); a.click(); a.remove();
+});
+})();
+</script>
+</body>
+</html>

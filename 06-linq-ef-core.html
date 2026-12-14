@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINQ and Entity Framework Core · L1 MCQ Bank · .NET Core with Azure</title>
+<style>
+:root{
+  --bg:#0d1117;--panel:#151b23;--panel2:#1c2330;--line:#2a3342;--text:#e6edf3;--muted:#8b98a9;
+  --accent:#2dd4bf;--accent2:#f59e0b;--ok:#22c55e;--okbg:rgba(34,197,94,.12);--bad:#ef4444;--badbg:rgba(239,68,68,.12);
+  --code:#0a0e14;--mono:"JetBrains Mono","Cascadia Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--accent)}
+.topnav{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;background:#0a0d12;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.topnav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid transparent}
+.topnav a:hover{color:var(--text);border-color:var(--line)}
+.topnav a.cur{color:#04201c;background:var(--accent);font-weight:600}
+.topnav a.home{color:var(--accent2)}
+header.hero{padding:28px 20px 18px;max-width:1080px;margin:0 auto}
+.kicker{color:var(--accent);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+h1{margin:6px 0 6px;font-size:28px;line-height:1.2}
+.blurb{color:var(--muted);margin:0 0 14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--muted)}
+.pill b{color:var(--text)}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toolbar .inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--muted);border:0;padding:6px 11px;font-size:13px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--panel2);color:var(--text)}
+.btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#04201c;border-color:var(--accent);font-weight:600}
+.spacer{flex:1}
+.score{font-size:13px;color:var(--muted)}
+.score b{color:var(--text)}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.jump{max-width:1080px;margin:14px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:5px}
+.jump a{width:32px;height:28px;display:grid;place-items:center;font-size:12px;text-decoration:none;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.jump a.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.jump a.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.jump a.hide{display:none}
+main{max-width:1080px;margin:0 auto;padding:16px 20px 60px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;scroll-margin-top:70px}
+.q.hide{display:none}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.qno{font-weight:700;color:var(--accent);margin-right:4px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.code{color:#93c5fd;border-color:#1e3a5f;background:#0f1d30}
+.tag.Easy{color:#86efac;border-color:#14532d}
+.tag.Medium{color:#fcd34d;border-color:#713f12}
+.tag.Hard{color:#fca5a5;border-color:#7f1d1d}
+.qhead .copyq{margin-left:auto}
+.mini{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;font-size:11.5px;padding:3px 8px;cursor:pointer}
+.mini:hover{color:var(--text);border-color:var(--accent)}
+.qtext{font-size:15.5px;font-weight:500;margin:2px 0 12px}
+code{font-family:var(--mono);font-size:.9em;background:var(--code);border:1px solid var(--line);padding:1px 5px;border-radius:5px;color:#e5c07b}
+.codebox{position:relative;margin:0 0 14px}
+.codebox pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13.2px/1.6 var(--mono);color:#d4d4d4;tab-size:4}
+.codebox .lang{position:absolute;top:8px;right:76px;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.codebox .mini{position:absolute;top:6px;right:8px;background:var(--panel2)}
+.k{color:#c678dd}.t{color:#4ec9b0}.s{color:#ce9178}.n{color:#b5cea8}.c{color:#6a9955;font-style:italic}.a{color:#dcdcaa}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit}
+.opt:hover{border-color:#3d4b60}
+.opt .L{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:#0f141b;border:1px solid var(--line);color:var(--muted)}
+.opt code{white-space:pre-wrap}
+.q.done .opt{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .L{background:var(--ok);color:#03210f;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .L{background:var(--bad);color:#2a0606;border-color:var(--bad)}
+.exp{display:none;margin-top:12px;border-left:3px solid var(--ok);background:rgba(34,197,94,.06);border-radius:0 10px 10px 0;padding:10px 14px}
+.q.done .exp,body.reveal .exp{display:block}
+.exp .ans{font-weight:700;color:var(--ok);margin-bottom:4px}
+.exp .ans.badv{color:var(--bad)}
+.tip{margin-top:8px;border-left:3px solid var(--accent2);background:rgba(245,158,11,.07);border-radius:0 8px 8px 0;padding:8px 12px;font-size:14px}
+.tip b{color:var(--accent2)}
+.empty{color:var(--muted);text-align:center;padding:40px 0;display:none}
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent);color:#04201c;font-weight:600;padding:8px 16px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:640px){h1{font-size:23px}.q{padding:14px}.toolbar .inner{gap:6px}}
+@media print{
+  .topnav,.toolbar,.jump,.mini,.toast{display:none!important}
+  body{background:#fff;color:#000}
+  .q{break-inside:avoid;border-color:#bbb;background:#fff}
+  .opt{background:#fff;color:#000;border-color:#ccc}
+  .codebox pre{background:#f6f8fa;color:#000;border-color:#ccc}
+  .exp{display:block!important;color:#000}
+  code{background:#f2f2f2;color:#000}
+}
+</style>
+</head>
+<body>
+<nav class="topnav"><a class="home" href="index.html">⌂ All topics</a><a href="01-programming-foundation.html">Programming Foundation</a><a href="02-dotnet8-csharp12.html">.NET 8 and C# 12</a><a href="03-unit-testing-tdd.html">Unit Testing and TDD</a><a href="04-git.html">Git</a><a href="05-rdbms-sql-server.html">RDBMS &amp; SQL Server</a><a href="06-linq-ef-core.html" class="cur">LINQ and Entity Framework Core</a><a href="07-aspnet-core-mvc.html">ASP.NET Core MVC</a><a href="08-azure-devops.html">Azure DevOps</a><a href="09-cloud-azure-fundamentals.html">Cloud Computing &amp; Azure Fundamentals</a><a href="10-cloud-networking-storage.html">Cloud Networking &amp; Storage</a><a href="11-azure-paas-services.html">Azure PaaS Services</a></nav>
+<header class="hero">
+  <div class="kicker">Capgemini L1 · .NET Core with Azure · iMocha-style MCQs</div>
+  <h1 id="title"></h1>
+  <p class="blurb" id="blurb"></p>
+  <div class="stats" id="stats"></div>
+  <p class="blurb" style="font-size:12.5px;margin:12px 0 0">Note: for readability, snippets show helper types and methods above the calling code. Assume each snippet sits in a valid program with the usual usings (System, System.Linq, System.Text, System.Text.Json, etc.), unless the question is about a compile error.</p>
+</header>
+<div class="toolbar">
+  <div class="inner">
+    <div class="seg" id="fType"><button data-v="all" class="on">All</button><button data-v="Code">Code snippet</button><button data-v="Concept">Concept</button></div>
+    <div class="seg" id="fLevel"><button data-v="all" class="on">Any level</button><button data-v="Easy">Easy</button><button data-v="Medium">Medium</button><button data-v="Hard">Hard</button></div>
+    <button class="btn" id="btnReveal" title="Trainer mode: show every answer and explanation">👁 Show all answers</button>
+    <button class="btn" id="btnReset">↺ Reset</button>
+    <button class="btn" id="btnCsv" title="Download questions as CSV for bulk upload">⬇ CSV</button>
+    <span class="spacer"></span>
+    <span class="score" id="score"></span>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</div>
+<div class="jump" id="jump"></div>
+<main id="list"></main>
+<div class="empty" id="empty">No questions match these filters.</div>
+<footer>
+  Practice mode: pick an option to lock your answer and see the explanation. Trainer mode (“Show all answers”) reveals everything and is print-friendly (Ctrl+P).
+  Answers apply to .NET 8 / C# 12 and the Azure portal as of late 2026. Azure SKUs and names change, so check the version notes marked ⚠.
+</footer>
+<div class="toast" id="toast">Copied</div>
+
+<script id="qdata" type="application/json">{"slug": "06-linq-ef-core", "title": "LINQ and Entity Framework Core", "days": 2, "blurb": "LINQ operators, deferred execution, query syntax, EF Core approaches, repository pattern, migrations, loading strategies, raw SQL", "questions": [{"n": 1, "sub": "Deferred Execution", "level": "Medium", "q": "What is the output?", "code": "var nums = new List<int> { 1, 2, 3 };\nvar q = nums.Where(n => n > 1);\nnums.Add(4);\nConsole.WriteLine(q.Count());", "lang": "csharp", "opts": ["2", "4", "3", "1"], "ans": 2, "exp": "`Where` is deferred: it runs only when the result is enumerated by `Count()`. By then 4 has been added, so 2, 3, 4 match.", "tip": null, "type": "Code"}, {"n": 2, "sub": "Deferred Execution", "level": "Medium", "q": "What is the output?", "code": "var nums = new List<int> { 1, 2, 3 };\nvar q = nums.Where(n => n > 1).ToList();\nnums.Add(4);\nConsole.WriteLine(q.Count);", "lang": "csharp", "opts": ["2", "0", "3", "4"], "ans": 0, "exp": "`ToList()` forces IMMEDIATE execution and snapshots the result {2, 3}. Adding 4 to the source later doesn't change it. ToArray, Count, First, Sum etc. also run immediately.", "tip": null, "type": "Code"}, {"n": 3, "sub": "Element Operators", "level": "Medium", "q": "What happens?", "code": "var empty = new List<int>();\nConsole.WriteLine(empty.FirstOrDefault());\nConsole.WriteLine(empty.First());", "lang": "csharp", "opts": ["Throws on the first line", "Prints 0, then throws InvalidOperationException", "Prints null, then 0", "Prints 0 twice"], "ans": 1, "exp": "`FirstOrDefault()` on an empty sequence returns default(int) = 0. `First()` throws InvalidOperationException (Sequence contains no elements).", "tip": null, "type": "Code"}, {"n": 4, "sub": "Element Operators", "level": "Hard", "q": "What happens?", "code": "var nums = new[] { 1, 2, 3, 4 };\nConsole.WriteLine(nums.SingleOrDefault(n => n % 2 == 0));", "lang": "csharp", "opts": ["Prints 0", "Prints 4", "Prints 2", "InvalidOperationException, because more than one element matches"], "ans": 3, "exp": "`SingleOrDefault` returns default only when there are NO matches. If MORE than one element matches it still throws. Use `FirstOrDefault` if multiple matches are allowed.", "tip": null, "type": "Code"}, {"n": 5, "sub": "Filtering", "level": "Medium", "q": "What is the output?", "code": "object[] arr = { 1, \"a\", 2, \"b\", 3.0 };\nConsole.WriteLine(arr.OfType<int>().Sum());", "lang": "csharp", "opts": ["6.0", "3", "InvalidCastException", "6"], "ans": 1, "exp": "`OfType<int>()` filters to elements that ARE int: 1 and 2. \"a\", \"b\" and 3.0 (a double) are skipped. Sum = 3. `Cast<int>()` would throw on the first string.", "tip": null, "type": "Code"}, {"n": 6, "sub": "Ordering", "level": "Medium", "q": "What is the output?", "code": "var names = new[] { \"Ram\", \"Anu\", \"Gopi\", \"Bob\" };\nvar r = names.OrderBy(n => n.Length).ThenBy(n => n);\nConsole.WriteLine(string.Join(\" \", r));", "lang": "csharp", "opts": ["Ram Anu Bob Gopi", "Gopi Ram Bob Anu", "Anu Bob Gopi Ram", "Anu Bob Ram Gopi"], "ans": 3, "exp": "Sort by Length first (3, 3, 3, 4), then alphabetically within equal lengths (ThenBy): Anu, Bob, Ram, then Gopi. Calling OrderBy twice would replace the first ordering.", "tip": null, "type": "Code"}, {"n": 7, "sub": "Grouping", "level": "Easy", "q": "What is the output?", "code": "var g = new[] { 1, 2, 3, 4, 5, 6 }.GroupBy(n => n % 3);\nConsole.WriteLine(g.Count());", "lang": "csharp", "opts": ["3", "2", "1", "6"], "ans": 0, "exp": "Remainders mod 3 are 1, 2, 0, 1, 2, 0 → three distinct keys (0, 1, 2), so three groups.", "tip": null, "type": "Code"}, {"n": 8, "sub": "Projection", "level": "Medium", "q": "What is the output?", "code": "var lists = new[] { new[] { 1, 2 }, new[] { 3, 4 }, new[] { 5 } };\nConsole.WriteLine(lists.SelectMany(x => x).Count() + \" \" + lists.Select(x => x).Count());", "lang": "csharp", "opts": ["5 5", "3 3", "5 3", "3 5"], "ans": 2, "exp": "`SelectMany` flattens the inner arrays into one sequence of 5 ints. `Select` keeps one element per outer item: 3 arrays.", "tip": null, "type": "Code"}, {"n": 9, "sub": "Partitioning", "level": "Medium", "q": "What is the output?", "code": "var r = new[] { 1, 3, 5, 2, 7 }.TakeWhile(n => n % 2 == 1);\nConsole.WriteLine(string.Join(\",\", r));", "lang": "csharp", "opts": ["1,3,5,7", "1,3,5", "1,3", "1,3,5,2,7"], "ans": 1, "exp": "`TakeWhile` stops at the FIRST element that fails the condition (2), even though 7 later is odd. `Where` would return 1, 3, 5, 7.", "tip": null, "type": "Code"}, {"n": 10, "sub": "Set Operators", "level": "Hard", "q": "What is the output?", "code": "int[] a = { 1, 2, 2, 3, 4 };\nint[] b = { 3, 4, 5 };\nConsole.WriteLine(string.Join(\",\", a.Except(b)));", "lang": "csharp", "opts": ["5", "1,2,2", "1,2,5", "1,2"], "ans": 3, "exp": "`Except` returns elements of a that are not in b, and like all LINQ set operators it also removes duplicates: {1, 2}.", "tip": null, "type": "Code"}, {"n": 11, "sub": "Aggregation", "level": "Easy", "q": "What is the output?", "code": "Console.WriteLine(new[] { 1, 2, 3, 4 }.Aggregate((a, b) => a * b));", "lang": "csharp", "opts": ["0", "10", "24", "1"], "ans": 2, "exp": "`Aggregate` applies the function cumulatively: ((1×2)×3)×4 = 24.", "tip": null, "type": "Code"}, {"n": 12, "sub": "Query Syntax", "level": "Medium", "q": "What is the output?", "code": "var words = new[] { \"az\", \"core\", \"linq\", \"ef\" };\nvar q = from w in words\n        let len = w.Length\n        where len > 3\n        select w.ToUpper();\nConsole.WriteLine(string.Join(\" \", q));", "lang": "csharp", "opts": ["CORE LINQ", "LINQ", "AZ CORE LINQ EF", "core linq"], "ans": 0, "exp": "`let` stores an intermediate value (the length) for reuse. Words with length > 3 are \"core\" and \"linq\", projected to uppercase.", "tip": null, "type": "Code"}, {"n": 13, "sub": "Joins", "level": "Medium", "q": "Which is the correct LINQ query-syntax join?", "code": null, "lang": "csharp", "opts": ["`join d in depts on e.DeptId equals d.Id`", "`join d in depts on d.Id equals e.DeptId` is the only valid order", "`join d in depts on e.DeptId == d.Id`", "`join d in depts where e.DeptId = d.Id`"], "ans": 0, "exp": "Query syntax uses the `equals` keyword, not `==`. The outer sequence's key goes on the LEFT of `equals` (e.DeptId), so swapping them doesn't compile.", "tip": null, "type": "Concept"}, {"n": 14, "sub": "IEnumerable vs IQueryable", "level": "Medium", "q": "Which is TRUE about `IQueryable<T>` in EF Core?", "code": null, "lang": "csharp", "opts": ["It runs immediately when declared", "It cannot be used with Where", "It builds an expression tree that the provider translates to SQL, so filtering happens in the database", "It always loads all rows into memory and then filters"], "ans": 2, "exp": "Calling `.AsEnumerable()` or `.ToList()` too early switches to LINQ to Objects, so later filters run in memory after pulling all rows.", "tip": null, "type": "Concept"}, {"n": 15, "sub": "EF Core Approaches", "level": "Easy", "q": "In the Database-First approach, which command generates the DbContext and entity classes from an existing database?", "code": null, "lang": "csharp", "opts": ["`Add-Migration`", "`Enable-Migrations`", "`Update-Database`", "`Scaffold-DbContext` (or `dotnet ef dbcontext scaffold`)"], "ans": 3, "exp": "Example: `Scaffold-DbContext \"Server=.;Database=Bank;Trusted_Connection=True;TrustServerCertificate=True\" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models`.", "tip": null, "type": "Concept"}, {"n": 16, "sub": "Migrations", "level": "Easy", "q": "In Code First, which .NET CLI commands create a migration and apply it to the database?", "code": null, "lang": "csharp", "opts": ["`dotnet ef database update` then `dotnet ef migrations add Init`", "`dotnet ef migrations add Init` then `dotnet ef database update`", "`dotnet migrate Init` then `dotnet ef apply`", "`dotnet build -migrate`"], "ans": 1, "exp": "Package Manager Console equivalents: `Add-Migration Init` and `Update-Database`. Requires the `dotnet-ef` tool and the Microsoft.EntityFrameworkCore.Design package.", "tip": null, "type": "Concept"}, {"n": 17, "sub": "Change Tracking", "level": "Hard", "q": "What is printed?", "code": "var p = ctx.Products.AsNoTracking().First(x => x.Id == 1);\np.Price = 500;\nint rows = ctx.SaveChanges();\nConsole.WriteLine(rows);", "lang": "csharp", "opts": ["500", "0", "1", "InvalidOperationException"], "ans": 1, "exp": "`AsNoTracking()` returns entities the context does NOT track. Changing `p.Price` isn't detected, so `SaveChanges()` affects 0 rows. Call `ctx.Update(p)` or load with tracking to save.", "tip": null, "type": "Code"}, {"n": 18, "sub": "Loading Strategies", "level": "Medium", "q": "Which line loads each Order WITH its Items in a single query (eager loading)?", "code": null, "lang": "csharp", "opts": ["`ctx.Orders.ToList();`", "`ctx.Entry(order).Collection(o => o.Items).Load();`", "`ctx.Orders.Include(o => o.Items).ToList();`", "`ctx.Orders.AsNoTracking().ToList();`"], "ans": 2, "exp": "`Include`/`ThenInclude` = eager loading. `Entry(...).Collection(...).Load()` = explicit loading. Lazy loading loads navigation properties when first accessed.", "tip": null, "type": "Concept"}, {"n": 19, "sub": "Loading Strategies", "level": "Hard", "q": "What is required to enable lazy loading with proxies in EF Core?", "code": null, "lang": "csharp", "opts": ["Install Microsoft.EntityFrameworkCore.Proxies, call `UseLazyLoadingProxies()`, and make navigation properties `virtual`", "Add `[LazyLoad]` to the DbContext", "Nothing; EF Core lazy-loads by default", "Call `Include` on every query"], "ans": 0, "exp": "Unlike EF6, EF Core does NOT lazy-load by default. Lazy loading can cause the N+1 query problem (one query for the list, then one more per item).", "tip": null, "type": "Concept"}, {"n": 20, "sub": "Raw SQL", "level": "Medium", "q": "Which call is SAFE from SQL injection when `city` comes from user input?", "code": null, "lang": "csharp", "opts": ["None; EF Core cannot run raw SQL", "`ctx.Database.ExecuteSqlRaw(\"DELETE FROM Customers WHERE City = '\" + city + \"'\")`", "`ctx.Customers.FromSqlRaw(\"SELECT * FROM Customers WHERE City = '\" + city + \"'\")`", "`ctx.Customers.FromSqlInterpolated($\"SELECT * FROM Customers WHERE City = {city}\")`"], "ans": 3, "exp": "`FromSqlInterpolated` (and `FromSql` in EF Core 7+) converts interpolated values into DbParameters. String concatenation with FromSqlRaw/ExecuteSqlRaw is open to injection.", "tip": null, "type": "Concept"}, {"n": 21, "sub": "SQL Logging", "level": "Easy", "q": "How do you log the SQL that EF Core generates to the console?", "code": null, "lang": "csharp", "opts": ["`optionsBuilder.LogTo(Console.WriteLine);`", "`ctx.ShowSql = true;`", "`optionsBuilder.UseSqlLogging();`", "`Console.WriteLine(ctx.Sql);`"], "ans": 0, "exp": "`LogTo` is simple logging (EF Core 5+). `EnableSensitiveDataLogging()` also shows parameter values; use it only in development. `query.ToQueryString()` shows the SQL for one query.", "tip": null, "type": "Concept"}, {"n": 22, "sub": "Repository Pattern", "level": "Easy", "q": "What is the main benefit of the Repository pattern with EF Core?", "code": null, "lang": "csharp", "opts": ["It generates the UI automatically", "It separates data-access logic from business logic and makes it easy to mock in unit tests", "It removes the need for a database", "It makes queries run faster than DbContext"], "ans": 1, "exp": "Controllers/services depend on `IProductRepository`, registered in DI, e.g. `builder.Services.AddScoped<IProductRepository, ProductRepository>();`", "tip": null, "type": "Concept"}, {"n": 23, "sub": "DbContext", "level": "Medium", "q": "Which line in Program.cs registers the DbContext with SQL Server for dependency injection?", "code": null, "lang": "csharp", "opts": ["`app.UseDbContext<BankContext>();`", "`builder.Services.AddSqlServer(\"BankDb\");`", "`builder.Services.AddSingleton<BankContext>();`", "`builder.Services.AddDbContext<BankContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString(\"BankDb\")));`"], "ans": 3, "exp": "AddDbContext registers the context with a SCOPED lifetime (one per HTTP request). DbContext is not thread-safe, so never register it as a singleton.", "tip": null, "type": "Concept"}]}</script>
+<script>
+(function(){
+const D = JSON.parse(document.getElementById('qdata').textContent);
+const L = ['A','B','C','D'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const md = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const plain = s => String(s).replace(/`([^`]+)`/g,'$1');
+
+/* ---------- tiny syntax highlighter ---------- */
+const KW = {
+  csharp:'abstract as async await base bool break byte case catch char checked class const continue decimal default delegate do double dynamic else enum event explicit extern false finally fixed float for foreach get goto if implicit in init int interface internal is lock long namespace new null object operator out override params private protected public readonly record ref required return sbyte sealed set short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void volatile when where while with yield from select let join on equals orderby group by into global file',
+  sql:'select from where group by having order asc desc insert into values update set delete create alter drop table view index procedure proc as begin end try catch print declare exec execute output join inner left right full outer on union all except intersect top distinct null is not and or in exists between like count sum avg min max over partition rank dense_rank row_number constraint foreign key references primary unique cascade add int varchar coalesce isnull case when then else with grant revoke truncate',
+  yaml:'trigger pool steps task inputs script stages stage jobs job variables branches include exclude vmImage displayName environment strategy deploy pr schedules name',
+  bash:'git az docker dotnet echo cd clone add commit push pull fetch merge rebase checkout switch branch stash reset revert log status tag login build run',
+  json:'true false null', text:''
+};
+const TYPES = /^(Console|Task|List|Dictionary|Stack|Queue|IEnumerable|Action|Func|Exception|StringBuilder|Regex|Math|Convert|JsonSerializer|Assert|CollectionAssert|IActionResult|Controller|HttpResponseData|HttpRequestData|BlobServiceClient|BlobClient|ServiceBusClient|ServiceBusSender|ServiceBusReceiver|ServiceBusReceivedMessage|ServiceBusMessage|TimerInfo|TaskOrchestrationContext|DateTime|Type|Guid|IDisposable|IComparable|StreamWriter|AuthorizationLevel|HttpStatusCode|EventArgs|ActionFilterAttribute|ActionExecutingContext|ActionExecutedContext|TestContext|WebApplication|Product|Student|Person|Account|Week|Shape|Base|Derived|Calc|User|OrderService|EmailSpy|IEmailService|IPaymentGateway|IGuidService|GuidService|HomeController|OrdersController|LogFilter)$/;
+function hl(code, lang){
+  const kw = new Set((KW[lang]||'').split(' ').filter(Boolean));
+  const ci = lang==='sql';
+  let re;
+  if(lang==='sql') re=/(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^']|'')*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w]*)/g;
+  else if(lang==='yaml'||lang==='bash'||lang==='text') re=/(#[^\n]*)|("[^"\n]*"|'[^'\n]*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w-]*)/g;
+  else re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(\$?@?"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)')|(\b\d+(?:\.\d+)?[mMfFdDlL]?\b)|(@?[A-Za-z_][\w]*)/g;
+  let out='', last=0, m;
+  while((m=re.exec(code))){
+    out+=esc(code.slice(last,m.index));
+    const tok=m[0];
+    if(m[1]) out+='<span class="c">'+esc(tok)+'</span>';
+    else if(m[2]) out+='<span class="s">'+esc(tok)+'</span>';
+    else if(m[3]) out+='<span class="n">'+esc(tok)+'</span>';
+    else{
+      const w = ci?tok.toLowerCase():tok;
+      if(kw.has(w)) out+='<span class="k">'+esc(tok)+'</span>';
+      else if(lang==='csharp' && TYPES.test(tok)) out+='<span class="t">'+esc(tok)+'</span>';
+      else if(lang==='csharp' && /^[A-Z]/.test(tok) && code[re.lastIndex]==='(') out+='<span class="a">'+esc(tok)+'</span>';
+      else out+=esc(tok);
+    }
+    last=re.lastIndex;
+  }
+  return out+esc(code.slice(last));
+}
+
+/* ---------- header ---------- */
+document.getElementById('title').textContent = D.title;
+document.getElementById('blurb').textContent = D.blurb;
+const Q = D.questions;
+const cnt = k => Q.filter(q=>q.level===k).length;
+const nCode = Q.filter(q=>q.code).length;
+document.getElementById('stats').innerHTML =
+  `<span class="pill"><b>${Q.length}</b> questions</span><span class="pill"><b>${nCode}</b> code snippet</span>`+
+  `<span class="pill"><b>${Q.length-nCode}</b> concept</span><span class="pill">Easy <b>${cnt('Easy')}</b> · Medium <b>${cnt('Medium')}</b> · Hard <b>${cnt('Hard')}</b></span>`+
+  `<span class="pill">Syllabus: <b>${D.days}</b> day${D.days==1?'':'s'}</span>`;
+
+/* ---------- render ---------- */
+const list = document.getElementById('list'), jump = document.getElementById('jump');
+Q.forEach((q,i)=>{
+  const el = document.createElement('section');
+  el.className='q'; el.id='q'+q.n; el.dataset.i=i;
+  el.innerHTML =
+    `<div class="qhead"><span class="qno">Q${q.n}</span>`+
+    `<span class="tag ${q.code?'code':''}">${q.code?'Code snippet':'Concept'}</span>`+
+    `<span class="tag ${q.level}">${q.level}</span><span class="tag">${esc(q.sub)}</span>`+
+    `<button class="mini copyq" data-act="copyq">⧉ Copy question</button></div>`+
+    `<div class="qtext">${md(q.q)}</div>`+
+    (q.code?`<div class="codebox"><span class="lang">${esc(q.lang)}</span><button class="mini" data-act="copycode">⧉ Copy</button><pre><code style="all:unset">${hl(q.code,q.lang)}</code></pre></div>`:'')+
+    `<div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="L">${L[k]}</span><span>${md(o)}</span></button>`).join('')}</div>`+
+    `<div class="exp"><div class="ans">✅ Correct answer: ${L[q.ans]}</div><div>${md(q.exp)}</div>`+
+    (q.tip?`<div class="tip"><b>⚠ Version note / gotcha:</b> ${md(q.tip)}</div>`:'')+`</div>`;
+  list.appendChild(el);
+  const a=document.createElement('a'); a.href='#q'+q.n; a.textContent=q.n; a.id='j'+q.n; jump.appendChild(a);
+});
+
+/* ---------- state ---------- */
+const KEY='l1mcq:'+D.slug;
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+
+function paint(i){
+  const q=Q[i], el=list.children[i], pick=state[i], reveal=document.body.classList.contains('reveal');
+  const done = pick!==undefined;
+  el.classList.toggle('done',done);
+  el.querySelectorAll('.opt').forEach(b=>{
+    const k=+b.dataset.k;
+    b.classList.toggle('right',(done||reveal)&&k===q.ans);
+    b.classList.toggle('wrong',done&&k===pick&&k!==q.ans);
+  });
+  const ans=el.querySelector('.exp .ans');
+  if(done&&pick!==q.ans){ans.className='ans badv';ans.textContent=`❌ You chose ${L[pick]}. Correct answer: ${L[q.ans]}`;}
+  else{ans.className='ans';ans.textContent=`✅ Correct answer: ${L[q.ans]}`;}
+  const j=document.getElementById('j'+q.n);
+  j.classList.toggle('ok',done&&pick===q.ans); j.classList.toggle('bad',done&&pick!==q.ans);
+}
+function score(){
+  const keys=Object.keys(state), ok=keys.filter(i=>state[i]===Q[i].ans).length;
+  document.getElementById('score').innerHTML=`Answered <b>${keys.length}</b>/${Q.length} · Correct <b>${ok}</b>`+(keys.length?` · <b>${Math.round(ok*100/keys.length)}%</b>`:'');
+  document.getElementById('barFill').style.width=(keys.length*100/Q.length)+'%';
+}
+Q.forEach((_,i)=>paint(i)); score();
+
+list.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const el=b.closest('.q'), i=+el.dataset.i, q=Q[i];
+  if(b.classList.contains('opt')){
+    if(state[i]!==undefined||document.body.classList.contains('reveal')) return;
+    state[i]=+b.dataset.k; save(); paint(i); score();
+  } else if(b.dataset.act==='copycode'){ copy(q.code); }
+  else if(b.dataset.act==='copyq'){ copy(asText(q)); }
+});
+
+function asText(q){
+  return `Q${q.n}. ${plain(q.q)}\n`+(q.code?`\n${q.code}\n\n`:'')+
+    q.opts.map((o,k)=>`${L[k]}) ${plain(o)}`).join('\n')+
+    `\n\nAnswer: ${L[q.ans]}\nExplanation: ${plain(q.exp)}`+(q.tip?`\nNote: ${plain(q.tip)}`:'');
+}
+function copy(t){
+  const done=()=>{const s=$('#toast');s.classList.add('show');setTimeout(()=>s.classList.remove('show'),1100)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fallback(t,done));}
+  else fallback(t,done);
+}
+function fallback(t,done){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done();}
+
+/* ---------- filters ---------- */
+let fType='all', fLevel='all';
+function seg(id,cb){document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  [...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);filter();});}
+seg('fType',v=>fType=v); seg('fLevel',v=>fLevel=v);
+function filter(){
+  let shown=0;
+  Q.forEach((q,i)=>{const ok=(fType==='all'||q.type===fType)&&(fLevel==='all'||q.level===fLevel);
+    list.children[i].classList.toggle('hide',!ok); document.getElementById('j'+q.n).classList.toggle('hide',!ok); if(ok)shown++;});
+  document.getElementById('empty').style.display=shown?'none':'block';
+}
+
+$('#btnReveal').addEventListener('click',e=>{
+  const on=document.body.classList.toggle('reveal');
+  e.currentTarget.textContent=on?'🙈 Hide answers':'👁 Show all answers';
+  e.currentTarget.classList.toggle('primary',on);
+  Q.forEach((_,i)=>paint(i));
+});
+$('#btnReset').addEventListener('click',()=>{state={};save();Q.forEach((_,i)=>paint(i));score();window.scrollTo({top:0});});
+
+/* ---------- CSV export ---------- */
+$('#btnCsv').addEventListener('click',()=>{
+  const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const head=['S.No','Topic','Sub Topic','Question Type','Difficulty','Question','Code Snippet','Option A','Option B','Option C','Option D','Correct Option','Correct Answer','Explanation'];
+  const rows=Q.map(q=>[q.n,D.title,q.sub,q.code?'Code snippet':'Concept',q.level,plain(q.q),q.code||'',
+    ...q.opts.map(plain),L[q.ans],plain(q.opts[q.ans]),plain(q.exp)+(q.tip?' | Note: '+plain(q.tip):'')]);
+  const csv='﻿'+[head,...rows].map(r=>r.map(cell).join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=D.slug+'-mcq.csv'; document.body.appendChild(a); a.click(); a.remove();
+});
+})();
+</script>
+</body>
+</html>
